@@ -1,68 +1,61 @@
-<!DOCTYPE html>
-<html lang="id">
+<?php
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk — PharmaSys</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="{{ asset('css/pharmasys-theme.css') }}" rel="stylesheet">
-</head>
+namespace App\Http\Controllers\Auth;
 
-<body class="d-flex align-items-center justify-content-center min-vh-100 p-3">
+use App\Http\Controllers\Controller;
+use App\Services\FeatureService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
-    <div class="ps-card p-4 p-md-5 w-100" style="max-width: 440px;">
-        <div class="text-center mb-4">
-            <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-dark text-white mb-3" style="width: 48px; height: 48px;">
-                <i class="bi bi-capsule-pill fs-4"></i>
-            </div>
-            <h4 class="fw-bold mb-1">PharmaSys</h4>
-            <p class="text-muted small mb-0">Pharmacy Management System — Masuk ke akun Anda</p>
-        </div>
+class LoginController extends Controller
+{
+    public function showLoginForm()
+    {
+        if (Auth::check()) {
+            return redirect()->route('dashboard');
+        }
+        return view('auth.login');
+    }
 
-        @if($errors->any())
-        <div class="alert alert-danger border-0 small py-2">
-            <i class="bi bi-exclamation-circle me-1"></i>{{ $errors->first() }}
-        </div>
-        @endif
+    public function authenticate(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required'],
+        ]);
 
-        <form action="{{ route('login.authenticate') }}" method="POST">
-            @csrf
-            <div class="mb-3">
-                <label for="email" class="form-label small fw-semibold">Alamat Email</label>
-                <input type="email" name="email" id="email" class="form-control" placeholder="admin@k24tanahmas.id" value="{{ old('email') }}" required autofocus>
-            </div>
+        if (Auth::attempt(array_merge($credentials, ['is_active' => 1]), $request->boolean('remember'))) {
+            $request->session()->regenerate();
+            $user = Auth::user();
 
-            <div class="mb-3">
-                <label for="password" class="form-label small fw-semibold">Kata Sandi</label>
-                <input type="password" name="password" id="password" class="form-control" placeholder="••••••••••••" required>
-            </div>
+            $branch = $user->branch_id
+                ? DB::table('branches')->where('id', $user->branch_id)->first()
+                : DB::table('branches')->first();
 
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <div class="form-check">
-                    <input class="form-check-input" type="checkbox" name="remember" id="remember">
-                    <label class="form-check-label small text-muted" for="remember">Ingat sesi saya</label>
-                </div>
-            </div>
+            if ($branch) {
+                session([
+                    'active_company_id'  => $branch->company_id,
+                    'active_branch_id'   => $branch->id,
+                    'active_branch_name' => $branch->branch_name,
+                ]);
+                FeatureService::refreshSessionFeatures($branch->id);
+            }
 
-            <button type="submit" class="btn btn-ps-primary w-100 py-2 fw-semibold">
-                Masuk ke Sistem
-            </button>
-        </form>
+            return redirect()->intended(route('dashboard'));
+        }
 
-        <div class="mt-4 pt-3 border-top">
-            <div class="small text-muted fw-semibold mb-2">Akun Demo Cepat (Password: <code>PharmaSys@2026</code>):</div>
-            <div class="d-flex flex-column gap-1 small text-muted">
-                <div>• Platform: <code>superadmin@pharmasys.id</code></div>
-                <div>• K24 Tanah Mas: <code>admin@k24tanahmas.id</code></div>
-                <div>• K24 Simpang Kades: <code>admin@k24simpangkades.id</code></div>
-            </div>
-        </div>
-    </div>
+        return back()->withErrors([
+            'email' => 'Email atau kata sandi salah, atau akun tidak aktif.',
+        ])->onlyInput('email');
+    }
 
-</body>
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
-</html>
+        return redirect()->route('login');
+    }
+}

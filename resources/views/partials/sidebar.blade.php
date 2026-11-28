@@ -1,3 +1,7 @@
+@php
+use App\Services\FeatureService;
+@endphp
+
 <aside class="ps-sidebar" id="psSidebar">
     <a href="{{ route('dashboard') }}" class="ps-sidebar-brand">
         <span class="ps-brand-icon">
@@ -13,12 +17,13 @@
             <span>Overview</span>
         </a>
 
-        <!-- OWD Quick Access -->
+        @if(FeatureService::enabled('owd_quick_access'))
         <a href="{{ route('owd.index') }}" class="ps-nav-link {{ request()->routeIs('owd.*') ? 'active' : '' }}">
             <i class="bi bi-lightning-charge-fill"></i>
             <span>OWD Quick Access</span>
             <span class="badge rounded-pill ps-badge-lime ms-auto" style="font-size: 0.65rem;">Cepat</span>
         </a>
+        @endif
 
         <div class="ps-menu-label">Master & Inventori</div>
         <a href="{{ route('products.index') }}" class="ps-nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}">
@@ -29,10 +34,13 @@
             <i class="bi bi-layers-fill"></i>
             <span>Stok & Batch</span>
         </a>
+
+        @if(FeatureService::enabled('expiry_monitoring'))
         <a href="{{ route('expiry.index') }}" class="ps-nav-link {{ request()->routeIs('expiry.*') ? 'active' : '' }}">
             <i class="bi bi-calendar2-week-fill"></i>
             <span>Kedaluwarsa</span>
         </a>
+        @endif
 
         <div class="ps-menu-label">Supplier & Transaksi</div>
         <a href="{{ route('suppliers.index') }}" class="ps-nav-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}">
@@ -49,14 +57,19 @@
         </a>
 
         <div class="ps-menu-label">Performa & Laporan</div>
+        @if(FeatureService::enabled('sales_target_incentive'))
         <a href="{{ route('incentives.index') }}" class="ps-nav-link {{ request()->routeIs('incentives.*') ? 'active' : '' }}">
             <i class="bi bi-trophy-fill"></i>
             <span>Target & Insentif</span>
         </a>
+        @endif
+
+        @if(FeatureService::enabled('standard_reporting'))
         <a href="{{ route('reports.index') }}" class="ps-nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}">
             <i class="bi bi-pie-chart-fill"></i>
             <span>Laporan</span>
         </a>
+        @endif
 
         <div class="ps-menu-label">Sistem</div>
         <a href="{{ route('notifications.index') }}" class="ps-nav-link {{ request()->routeIs('notifications.*') ? 'active' : '' }}">
@@ -65,27 +78,26 @@
         </a>
         <a href="{{ route('settings.index') }}" class="ps-nav-link {{ request()->routeIs('settings.*') ? 'active' : '' }}">
             <i class="bi bi-sliders"></i>
-            <span>Pengaturan</span>
+            <span>Pengaturan & Paket</span>
         </a>
     </div>
 
-    <!-- Subscription Card (Seperti acuan 'Upgrade Pro' di kiri bawah) -->
     <div class="ps-sidebar-footer">
         <div class="ps-upgrade-card">
             <div class="d-flex align-items-center gap-2 mb-2">
-                <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; background: rgba(217,249,95,0.2); color: var(--ps-lime);">
+                <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; background: rgba(255,255,255,0.2); color: #ffffff;">
                     <i class="bi bi-stars"></i>
                 </div>
                 <div>
                     <div class="text-white fw-bold lh-1" style="font-size: 0.85rem;">Paket {{ session('active_plan_name', 'Enterprise') }}</div>
-                    <small style="font-size: 0.68rem; color: #a3c2bb;">Status Langganan Aktif</small>
+                    <small style="font-size: 0.68rem; color: rgba(255,255,255,0.8);">Status Langganan Aktif</small>
                 </div>
             </div>
-            <p class="mb-2" style="font-size: 0.74rem; color: #cde0dc; line-height: 1.4;">
-                Kelola apotek lebih cerdas dengan analitik stok, batch & insentif.
+            <p class="mb-2" style="font-size: 0.74rem; color: rgba(255,255,255,0.88); line-height: 1.4;">
+                Atur paket Basic, Pro, Enterprise atau sakelar fitur cabang di sini.
             </p>
-            <a href="{{ route('settings.index') }}" class="btn btn-ps-lime btn-sm w-100" style="font-size: 0.78rem;">
-                Kelola Paket
+            <a href="{{ route('settings.index') }}" class="btn btn-ps-lime btn-sm w-100 fw-bold" style="font-size: 0.78rem;">
+                Kelola Paket & Toggle
             </a>
         </div>
     </div>

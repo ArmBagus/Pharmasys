@@ -480,3 +480,14 @@ body {
         width: 170px;
     }
 }
+
+/* Active Plan Card & Feature Switch Size */
+.ps-plan-active {
+    border: 2px solid var(--ps-primary) !important;
+}
+
+.ps-feature-switch {
+    width: 2.6em;
+    height: 1.35em;
+    cursor: pointer;
+}

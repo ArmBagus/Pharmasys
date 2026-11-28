@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Services\FeatureService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -26,29 +27,19 @@ class LoginController extends Controller
 
         if (Auth::attempt(array_merge($credentials, ['is_active' => 1]), $request->boolean('remember'))) {
             $request->session()->regenerate();
-
             $user = Auth::user();
 
-            // Set konteks cabang & paket langganan aktif ke dalam session
             $branch = $user->branch_id
                 ? DB::table('branches')->where('id', $user->branch_id)->first()
                 : DB::table('branches')->first();
 
             if ($branch) {
-                $subscription = DB::table('branch_subscriptions')
-                    ->join('subscription_plans', 'branch_subscriptions.subscription_plan_id', '=', 'subscription_plans.id')
-                    ->where('branch_subscriptions.branch_id', $branch->id)
-                    ->where('branch_subscriptions.status', 'active')
-                    ->select('subscription_plans.plan_code', 'subscription_plans.plan_name')
-                    ->first();
-
                 session([
-                    'active_company_id' => $branch->company_id,
-                    'active_branch_id' => $branch->id,
+                    'active_company_id'  => $branch->company_id,
+                    'active_branch_id'   => $branch->id,
                     'active_branch_name' => $branch->branch_name,
-                    'active_plan_code' => $subscription->plan_code ?? 'basic',
-                    'active_plan_name' => $subscription->plan_name ?? 'Basic',
                 ]);
+                FeatureService::refreshSessionFeatures($branch->id);
             }
 
             return redirect()->intended(route('dashboard'));
