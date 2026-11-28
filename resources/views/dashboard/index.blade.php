@@ -3,99 +3,160 @@
 @section('title', 'Overview Dashboard')
 
 @section('content')
+<!-- Header Sapaan Ramah -->
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
-        <h4 class="fw-bold mb-1">Overview Operasional Apotek</h4>
+        <h4 class="fw-bold mb-1">Halo, {{ explode(' ', auth()->user()->name ?? 'Apoteker')[0] }}! 👋</h4>
         <p class="text-muted small mb-0">
-            Pantauan stok, kedaluwarsa, komparasi supplier, dan target penjualan secara real-time.
+            Yuk cek kondisi stok obat, batch kedaluwarsa, dan performa apotek hari ini.
         </p>
     </div>
-    <div class="d-flex gap-2">
-        <a href="{{ route('owd.index') }}" class="btn btn-outline-dark btn-sm d-flex align-items-center gap-1">
-            <i class="bi bi-lightning-charge"></i> Input Cepat OWD
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{{ route('owd.index') }}" class="btn btn-ps-pill btn-sm d-flex align-items-center gap-2">
+            <i class="bi bi-lightning-charge-fill text-warning"></i> OWD Quick Access
         </a>
-        <a href="{{ route('sales.index') }}" class="btn btn-ps-primary btn-sm d-flex align-items-center gap-1">
-            <i class="bi bi-plus-lg"></i> Transaksi Baru
+        <a href="{{ route('products.index') }}" class="btn btn-ps-lime btn-sm d-flex align-items-center gap-2">
+            <i class="bi bi-plus-circle-fill"></i> Tambah Produk Baru
         </a>
     </div>
 </div>
 
-<!-- Summary Cards Grid -->
+<!-- Baris 1: 3 Kartu Statistik Utama (Seperti Total Products, Low Stock, Near Expiry di acuan) -->
 <div class="row g-3 mb-4">
-    <div class="col-12 col-sm-6 col-xl-3">
+    <div class="col-12 col-md-4">
         <x-stat-card
             title="Total Produk Aktif"
             :value="number_format($stats['total_products'] ?? 0)"
-            :subtitle="($stats['core_products'] ?? 0) . ' Produk Inti'"
-            icon="bi-box-seam"
-            badgeClass="ps-badge-info"
-            badgeText="Katalog" />
+            :subtitle="($stats['core_products'] ?? 0) . ' Produk Inti Prioritas'"
+            icon="bi-capsule"
+            badgeClass="ps-badge-success"
+            badgeText="Katalog Aktif" />
     </div>
-    <div class="col-12 col-sm-6 col-xl-3">
+    <div class="col-12 col-md-4">
         <x-stat-card
-            title="Stok Menipis (Alert)"
+            title="Stok Menipis (Low Stock)"
             :value="number_format($stats['low_stock_count'] ?? 0)"
-            subtitle="Di bawah minimum stock"
-            icon="bi-exclamation-triangle"
+            subtitle="Perlu segera dipesan ke PBF"
+            icon="bi-exclamation-triangle-fill"
             badgeClass="ps-badge-warning"
             badgeText="Perlu Restock" />
     </div>
-    <div class="col-12 col-sm-6 col-xl-3">
+    <div class="col-12 col-md-4">
         <x-stat-card
             title="Mendekati Kedaluwarsa"
             :value="number_format($stats['near_expiry_count'] ?? 0)"
-            subtitle="Batch dalam 90 hari ke depan"
-            icon="bi-calendar-x"
+            subtitle="Batch dalam rentang H-90"
+            icon="bi-calendar-x-fill"
             badgeClass="ps-badge-danger"
-            badgeText="H-90 Alert" />
-    </div>
-    <div class="col-12 col-sm-6 col-xl-3">
-        <x-stat-card
-            title="Total Supplier Aktif"
-            :value="number_format($stats['total_suppliers'] ?? 0)"
-            subtitle="Toleransi selisih harga 40%"
-            icon="bi-truck"
-            badgeClass="ps-badge-success"
-            badgeText="PBF Terdaftar" />
+            badgeText="Pantau FEFO" />
     </div>
 </div>
 
-<!-- Chart & Recent Alerts -->
+<!-- Baris 2: Kartu Highlight Kategori & Performa (Dengan 1 Kartu Hijau Gelap Unggulan) -->
 <div class="row g-3 mb-4">
-    <div class="col-12 col-lg-8">
-        <div class="ps-card p-4 h-100">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h6 class="fw-bold mb-0">Tren Penjualan & Pembelian (7 Hari Terakhir)</h6>
-                <span class="badge bg-light text-dark border">IDR</span>
-            </div>
-            <canvas id="salesOverviewChart" height="110"></canvas>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <x-stat-card
+            :featured="true"
+            title="Produk Inti (Core)"
+            :value="number_format($stats['core_products'] ?? 0)"
+            subtitle="Prioritas komparasi harga"
+            icon="bi-stars"
+            badgeText="★ Prioritas" />
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <x-stat-card
+            title="Supplier PBF Aktif"
+            :value="number_format($stats['total_suppliers'] ?? 0)"
+            subtitle="Toleransi selisih 40%"
+            icon="bi-truck"
+            badgeClass="ps-badge-success"
+            badgeText="Terverifikasi" />
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <x-stat-card
+            title="Pengingat Kedaluwarsa"
+            value="90 Hari"
+            subtitle="Pengecekan batch otomatis"
+            icon="bi-clock-history"
+            badgeClass="ps-badge-info"
+            badgeText="Scheduler Aktif" />
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <x-stat-card
+            title="Status Target & Insentif"
+            value="Aktif"
+            subtitle="Monitoring pencapaian tim"
+            icon="bi-trophy-fill"
+            badgeClass="ps-badge-success"
+            badgeText="On Track" />
+    </div>
+</div>
+
+<!-- Baris 3: Tabel Interaktif Monitoring Batch & Stok (Seperti Tabel Produk di acuan) -->
+<div class="ps-card p-4 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <div class="ps-search-box" style="width: 280px;">
+            <i class="bi bi-search"></i>
+            <input type="text" id="quickBatchSearch" class="form-control" placeholder="Filter cepat nama obat / batch...">
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <button type="button" class="btn btn-ps-pill btn-sm filter-status-btn active" data-filter="all">Semua</button>
+            <button type="button" class="btn btn-ps-pill btn-sm filter-status-btn" data-filter="warning">Mendekati Exp</button>
+            <button type="button" class="btn btn-ps-pill btn-sm filter-status-btn" data-filter="safe">Aman</button>
+            <a href="{{ route('purchasing.index') }}" class="btn btn-ps-lime btn-sm ms-1">
+                <i class="bi bi-plus-lg me-1"></i> Input Pembelian
+            </a>
         </div>
     </div>
 
-    <div class="col-12 col-lg-4">
-        <div class="ps-card p-4 h-100">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h6 class="fw-bold mb-0">Peringatan Stok & Kedaluwarsa</h6>
-                <a href="{{ route('expiry.index') }}" class="small text-decoration-none">Detail</a>
-            </div>
-            <div class="d-flex flex-column gap-3">
+    <div class="table-responsive">
+        <table class="table ps-table mb-0" id="dashboardBatchTable">
+            <thead>
+                <tr>
+                    <th>No. Batch</th>
+                    <th>Nama Produk</th>
+                    <th>Sisa Stok</th>
+                    <th>Tanggal Kedaluwarsa</th>
+                    <th>Status</th>
+                    <th class="text-end">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
                 @forelse($criticalBatches ?? [] as $batch)
-                <div class="p-3 rounded-3 border bg-light">
-                    <div class="d-flex justify-content-between align-items-start">
-                        <div class="fw-semibold small">{{ $batch->product_name }}</div>
-                        <span class="badge ps-badge-warning">Sisa: {{ $batch->quantity_remaining }}</span>
-                    </div>
-                    <div class="text-muted mt-1" style="font-size: 0.78rem;">
-                        Batch: <strong>{{ $batch->batch_number }}</strong> • Exp: {{ \Carbon\Carbon::parse($batch->expiry_date)->format('d M Y') }}
-                    </div>
-                </div>
-                @empty
-                <div class="text-center text-muted small py-4">
-                    Tidak ada peringatan kritis saat ini.
-                </div>
-                @endforelse
-            </div>
-        </div>
+                @php
+                $daysLeft = now()->startOfDay()->diffInDays(\Carbon\Carbon::parse($batch->expiry_date), false);
+                $isNearExp = $daysLeft <= 90;
+                    @endphp
+                    <tr data-status="{{ $isNearExp ? 'warning' : 'safe' }}">
+                    <td class="fw-semibold text-muted">#{{ $batch->batch_number }}</td>
+                    <td class="fw-bold">{{ $batch->product_name }}</td>
+                    <td><span class="fw-semibold">{{ number_format($batch->quantity_remaining) }}</span> unit</td>
+                    <td>{{ \Carbon\Carbon::parse($batch->expiry_date)->format('d-m-Y') }}</td>
+                    <td>
+                        @if($daysLeft < 0)
+                            <span class="badge rounded-pill ps-badge-danger px-3 py-1">Expired</span>
+                            @elseif($isNearExp)
+                            <span class="badge rounded-pill ps-badge-warning px-3 py-1">H-{{ $daysLeft }} Hari</span>
+                            @else
+                            <span class="badge rounded-pill ps-badge-success px-3 py-1">In Stock (Aman)</span>
+                            @endif
+                    </td>
+                    <td class="text-end">
+                        <a href="{{ route('inventory.index') }}" class="btn btn-sm btn-light rounded-circle" title="Lihat Detail">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                    </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">
+                            Belum ada data batch stok pada cabang ini.
+                        </td>
+                    </tr>
+                    @endforelse
+            </tbody>
+        </table>
     </div>
 </div>
 @endsection
@@ -103,30 +164,33 @@
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        const ctx = document.getElementById('salesOverviewChart');
-        if (ctx) {
-            new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
-                    datasets: [{
-                        label: 'Penjualan (Rp)',
-                        data: [1250000, 1890000, 1540000, 2100000, 2450000, 2900000, 1950000],
-                        borderColor: getComputedStyle(document.documentElement).getPropertyValue('--ps-primary').trim() || '#1e293b',
-                        tension: 0.35,
-                        fill: false
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    }
-                }
+        // Live Search & Filter Interaktif pada Tabel Dashboard
+        const searchInput = document.getElementById('quickBatchSearch');
+        const filterBtns = document.querySelectorAll('.filter-status-btn');
+        const rows = document.querySelectorAll('#dashboardBatchTable tbody tr[data-status]');
+        let currentFilter = 'all';
+
+        function applyTableFilter() {
+            const keyword = (searchInput?.value || '').toLowerCase();
+            rows.forEach(row => {
+                const textMatch = row.textContent.toLowerCase().includes(keyword);
+                const statusMatch = currentFilter === 'all' || row.dataset.status === currentFilter;
+                row.style.display = (textMatch && statusMatch) ? '' : 'none';
             });
         }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', applyTableFilter);
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('btn-ps-primary', 'text-white'));
+                this.classList.add('btn-ps-primary', 'text-white');
+                currentFilter = this.dataset.filter;
+                applyTableFilter();
+            });
+        });
     });
 </script>
 @endpush
