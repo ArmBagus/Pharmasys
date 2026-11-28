@@ -37,5 +37,36 @@ class MasterDataSeeder extends Seeder
         foreach ($plans as $p) {
             DB::table('subscription_plans')->updateOrInsert(['id' => $p['id']], array_merge($p, ['is_active' => 1, 'created_at' => now(), 'updated_at' => now()]));
         }
+
+        // 5. Branch Subscriptions
+        foreach ([1, 2] as $branchId) {
+            DB::table('branch_subscriptions')->updateOrInsert(
+                ['branch_id' => $branchId],
+                ['subscription_plan_id' => 3, 'status' => 'active', 'started_at' => now()->toDateString(), 'created_at' => now(), 'updated_at' => now()]
+            );
+        }
+
+        // 6. Features (12 Fitur Toggle)
+        $features = [
+            ['id' => 1, 'feature_key' => 'core_operations', 'feature_name' => 'Core Operations & Auth', 'description' => 'Autentikasi, Dashboard & Manajemen Pengguna'],
+            ['id' => 2, 'feature_key' => 'product_catalog', 'feature_name' => 'Product Management', 'description' => 'Master katalog obat & satuan konversi'],
+            ['id' => 3, 'feature_key' => 'inventory_fefo', 'feature_name' => 'Inventory FEFO & Stock Ledger', 'description' => 'Manajemen stok batch FEFO & kartu stok'],
+            ['id' => 4, 'feature_key' => 'supplier_management', 'feature_name' => 'Supplier Management', 'description' => 'Database PBF / supplier apotek'],
+            ['id' => 5, 'feature_key' => 'supplier_price_comparison', 'feature_name' => 'Supplier Price Comparison', 'description' => 'Komparasi harga supplier & alert selisih 40%'],
+            ['id' => 6, 'feature_key' => 'purchasing_management', 'feature_name' => 'Purchasing Management', 'description' => 'Input faktur pembelian & penerimaan barang'],
+            ['id' => 7, 'feature_key' => 'expiry_monitoring', 'feature_name' => 'Expiry Date Management', 'description' => 'Pemantauan obat mendekati kedaluwarsa'],
+            ['id' => 8, 'feature_key' => 'pos_sales', 'feature_name' => 'Sales Management (POS)', 'description' => 'Kasir penjualan apotek & potong stok FEFO'],
+            ['id' => 9, 'feature_key' => 'sales_targets', 'feature_name' => 'Sales Target Management', 'description' => 'Target penjualan cabang & staf'],
+            ['id' => 10, 'feature_key' => 'incentives', 'feature_name' => 'Incentive Management', 'description' => 'Perhitungan bonus & insentif pencapaian target'],
+            ['id' => 11, 'feature_key' => 'notification_center', 'feature_name' => 'Notification Center', 'description' => 'Pusat notifikasi stok & kedaluwarsa'],
+            ['id' => 12, 'feature_key' => 'owd_quick_access', 'feature_name' => 'OWD Quick Access', 'description' => 'Akses cepat obat wajib apotek / fast-moving'],
+        ];
+        foreach ($features as $f) {
+            DB::table('features')->updateOrInsert(['id' => $f['id']], array_merge($f, ['is_active' => 1, 'created_at' => now(), 'updated_at' => now()]));
+            DB::table('plan_features')->updateOrInsert(
+                ['subscription_plan_id' => 3, 'feature_id' => $f['id']],
+                ['is_enabled' => 1, 'created_at' => now(), 'updated_at' => now()]
+            );
+        }
     }
 }
