@@ -1,61 +1,59 @@
-<?php
+<!DOCTYPE html>
+<html lang="id">
 
-namespace App\Http\Controllers\Auth;
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk — PharmaSys</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
 
-use App\Http\Controllers\Controller;
-use App\Services\FeatureService;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
+<body class="bg-slate-50 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-teal-600 text-white font-bold text-xl mb-3">
+                P
+            </div>
+            <h1 class="text-2xl font-bold text-slate-900">PharmaSys</h1>
+            <p class="text-sm text-slate-500 mt-1">Sistem Manajemen Operasional Apotek</p>
+        </div>
 
-class LoginController extends Controller
-{
-    public function showLoginForm()
-    {
-        if (Auth::check()) {
-            return redirect()->route('dashboard');
-        }
-        return view('auth.login');
-    }
+        @if ($errors->any())
+        <div class="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-sm text-rose-700">
+            {{ $errors->first() }}
+        </div>
+        @endif
 
-    public function authenticate(Request $request)
-    {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
-        ]);
+        <form method="POST" action="{{ url('/login') }}" class="space-y-5">
+            @csrf
 
-        if (Auth::attempt(array_merge($credentials, ['is_active' => 1]), $request->boolean('remember'))) {
-            $request->session()->regenerate();
-            $user = Auth::user();
+            <div>
+                <label for="email" class="block text-sm font-medium text-slate-700 mb-1.5">Email</label>
+                <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
+                    placeholder="superadmin@pharmasys.id"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+            </div>
 
-            $branch = $user->branch_id
-                ? DB::table('branches')->where('id', $user->branch_id)->first()
-                : DB::table('branches')->first();
+            <div>
+                <label for="password" class="block text-sm font-medium text-slate-700 mb-1.5">Kata Sandi</label>
+                <input id="password" type="password" name="password" required
+                    placeholder="••••••••"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+            </div>
 
-            if ($branch) {
-                session([
-                    'active_company_id'  => $branch->company_id,
-                    'active_branch_id'   => $branch->id,
-                    'active_branch_name' => $branch->branch_name,
-                ]);
-                FeatureService::refreshSessionFeatures($branch->id);
-            }
+            <div class="flex items-center justify-between text-sm">
+                <label class="inline-flex items-center gap-2 text-slate-600">
+                    <input type="checkbox" name="remember" class="rounded border-slate-300 text-teal-600 focus:ring-teal-500">
+                    <span>Ingat saya</span>
+                </label>
+            </div>
 
-            return redirect()->intended(route('dashboard'));
-        }
+            <button type="submit"
+                class="w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm transition cursor-pointer">
+                Masuk ke Sistem
+            </button>
+        </form>
+    </div>
+</body>
 
-        return back()->withErrors([
-            'email' => 'Email atau kata sandi salah, atau akun tidak aktif.',
-        ])->onlyInput('email');
-    }
-
-    public function logout(Request $request)
-    {
-        Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        return redirect()->route('login');
-    }
-}
+</html>

@@ -166,8 +166,9 @@ return new class extends Migration
             $table->integer('conversion_qty')->default(1);
             $table->decimal('base_buy_price', 15, 2)->default(0);
             $table->decimal('sell_price', 15, 2)->default(0);
-            $table->integer('min_stock_alert')->default(10);
+            $table->integer('minimum_stock')->default(10);
             $table->boolean('is_owd')->default(false);
+            $table->boolean('is_core_product')->default(false);
             $table->boolean('requires_prescription')->default(false);
             $table->boolean('is_active')->default(true);
             $table->timestamps();
@@ -178,9 +179,9 @@ return new class extends Migration
             $table->id();
             $table->foreignId('branch_id')->constrained('branches')->cascadeOnDelete();
             $table->foreignId('product_id')->constrained('products')->cascadeOnDelete();
-            $table->string('batch_no', 80);
-            $table->date('expired_date');
-            $table->integer('qty_on_hand')->default(0);
+            $table->string('batch_number', 80);
+            $table->date('expiry_date');
+            $table->integer('quantity_remaining')->default(0);
             $table->decimal('buy_price', 15, 2)->default(0);
             $table->boolean('is_active')->default(true);
             $table->timestamps();
@@ -260,7 +261,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('purchase_invoice_id')->constrained('purchase_invoices')->cascadeOnDelete();
             $table->foreignId('product_id')->constrained('products');
-            $table->string('batch_no', 80);
+            $table->string('batch_number', 80);
             $table->date('expired_date');
             $table->integer('qty');
             $table->decimal('unit_price', 15, 2);
