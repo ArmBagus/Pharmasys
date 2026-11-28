@@ -1,54 +1,67 @@
 /* ============================================================================
-   PHARMASYS DESIGN SYSTEM — DOMINANT EMERALD & LIME FRESH THEME
+   PHARMASYS DESIGN SYSTEM — SOFT TEAL & FROSTED GLASSMORPHISM THEME
    ============================================================================ */
 
 :root {
-    /* Dominant Green & Lime Accent Palette */
-    --ps-primary: #114237; /* Deep Emerald Green */
-    --ps-primary-hover: #0a2b24; /* Darker Forest Green */
-    --ps-primary-soft: #e6f4f0; /* Soft Mint Tint */
-    --ps-lime: #d9f95f; /* Fresh Lime Accent (Active Menu & CTA) */
-    --ps-lime-hover: #c8ec45;
-    --ps-lime-text: #0d332b;
+    /* Dominant Teal & Soft Pastel Palette (Sesuai Referensi CoachPro) */
+    --ps-primary: #257a7f; /* Rich Ocean Teal */
+    --ps-primary-light: #43a1a6; /* Bright Aqua Teal */
+    --ps-primary-gradient: linear-gradient(135deg, #1f6f74 0%, #44a4a9 100%);
+    --ps-primary-hover: #1a5c60;
+    --ps-primary-soft: #dff1f0;
 
-    /* Sidebar & Topbar Surfaces */
-    --ps-sidebar-bg: #0d332b; /* Dark Forest Green Sidebar */
-    --ps-sidebar-text: #a3c2bb;
-    --ps-sidebar-text-active: #0d332b;
-    --ps-sidebar-item-active-bg: #d9f95f;
-    --ps-topbar-bg: #ffffff;
+    /* Lime / Highlight mapped smoothly to Soft Aqua-Teal */
+    --ps-lime: #257a7f;
+    --ps-lime-hover: #1a5c60;
+    --ps-lime-text: #ffffff;
 
-    /* Main Content & Card Surfaces */
-    --ps-body-bg: #f4f7f6; /* Cool Mint-Gray Background */
-    --ps-card-bg: #ffffff;
-    --ps-card-border: #e5ecea;
-    --ps-card-shadow: 0 4px 16px rgba(13, 51, 43, 0.04);
+    /* Frosted Light Sidebar & Topbar */
+    --ps-sidebar-bg: rgba(255, 255, 255, 0.78);
+    --ps-sidebar-text: #627d7c;
+    --ps-sidebar-text-active: #ffffff;
+    --ps-sidebar-item-active-bg: linear-gradient(
+        135deg,
+        #1f6f74 0%,
+        #44a4a9 100%
+    );
+    --ps-topbar-bg: rgba(255, 255, 255, 0.68);
+
+    /* Main Ambient Mint-Lavender Canvas & Glass Cards */
+    --ps-body-bg: linear-gradient(
+        135deg,
+        #dfeeeb 0%,
+        #e7f2f0 50%,
+        #e7e5f4 100%
+    );
+    --ps-card-bg: rgba(255, 255, 255, 0.75);
+    --ps-card-border: rgba(255, 255, 255, 0.85);
+    --ps-card-shadow: 0 8px 24px rgba(31, 111, 116, 0.06);
 
     /* Typography Colors */
-    --ps-text-main: #0f2923;
-    --ps-text-muted: #647c76;
-    --ps-text-light: #93aba5;
+    --ps-text-main: #1d3534;
+    --ps-text-muted: #6c8786;
+    --ps-text-light: #93aba9;
 
-    /* Semantic Status Badges */
-    --ps-success-bg: #dcfce7;
-    --ps-success-text: #15803d;
-    --ps-warning-bg: #fef3c7;
-    --ps-warning-text: #b45309;
-    --ps-danger-bg: #fee2e2;
-    --ps-danger-text: #b91c1c;
-    --ps-info-bg: #e0f2fe;
-    --ps-info-text: #0369a1;
+    /* Pastel Semantic Badges */
+    --ps-success-bg: #d9f3ec;
+    --ps-success-text: #15735c;
+    --ps-warning-bg: #feecd6;
+    --ps-warning-text: #b86214;
+    --ps-danger-bg: #fde2e8;
+    --ps-danger-text: #be294b;
+    --ps-info-bg: #e3e7fa;
+    --ps-info-text: #3d4db7;
 
-    /* Layout Dimensions & Playful Radii */
-    --ps-sidebar-width: 265px;
-    --ps-topbar-height: 74px;
-    --ps-radius-sm: 12px;
-    --ps-radius-md: 18px;
-    --ps-radius-lg: 24px;
+    /* Layout Dimensions & Smooth Radii */
+    --ps-sidebar-width: 260px;
+    --ps-topbar-height: 72px;
+    --ps-radius-sm: 14px;
+    --ps-radius-md: 20px;
+    --ps-radius-lg: 26px;
 }
 
 /* ============================================================================
-   BASE & FLOATING SIDEBAR LAYOUT
+   BASE & FROSTED GLASS LAYOUT
    ============================================================================ */
 
 body {
@@ -58,41 +71,46 @@ body {
         -apple-system,
         BlinkMacSystemFont,
         sans-serif;
-    background-color: var(--ps-body-bg);
+    background: var(--ps-body-bg);
+    background-attachment: fixed;
     color: var(--ps-text-main);
     overflow-x: hidden;
+    min-height: 100vh;
 }
 
 .ps-wrapper {
     display: flex;
     min-height: 100vh;
-    padding: 14px;
-    gap: 16px;
+    padding: 16px;
+    gap: 18px;
 }
 
-/* Floating Rounded Sidebar */
+/* Frosted Light Sidebar */
 .ps-sidebar {
     width: var(--ps-sidebar-width);
-    background-color: var(--ps-sidebar-bg);
+    background: var(--ps-sidebar-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--ps-card-border);
     color: var(--ps-sidebar-text);
     display: flex;
     flex-direction: column;
     position: fixed;
-    top: 14px;
-    bottom: 14px;
-    left: 14px;
+    top: 16px;
+    bottom: 16px;
+    left: 16px;
     border-radius: var(--ps-radius-lg);
     z-index: 1040;
-    box-shadow: 0 12px 30px rgba(13, 51, 43, 0.14);
+    box-shadow: var(--ps-card-shadow);
     transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .ps-sidebar-brand {
-    height: 72px;
+    height: 74px;
     display: flex;
     align-items: center;
     padding: 0 1.4rem;
-    color: #ffffff;
+    color: var(--ps-text-main);
     font-weight: 800;
     font-size: 1.3rem;
     letter-spacing: -0.02em;
@@ -102,18 +120,19 @@ body {
 .ps-brand-icon {
     width: 36px;
     height: 36px;
-    border-radius: 10px;
-    background-color: var(--ps-lime);
-    color: var(--ps-lime-text);
+    border-radius: 12px;
+    background: var(--ps-primary-gradient);
+    color: #ffffff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     margin-right: 0.75rem;
+    box-shadow: 0 4px 10px rgba(31, 111, 116, 0.25);
     transition: transform 0.3s ease;
 }
 
 .ps-sidebar-brand:hover .ps-brand-icon {
-    transform: rotate(-12deg) scale(1.08);
+    transform: rotate(-10deg) scale(1.06);
 }
 
 .ps-sidebar-menu {
@@ -126,16 +145,16 @@ body {
     width: 4px;
 }
 .ps-sidebar-menu::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(37, 122, 127, 0.18);
     border-radius: 10px;
 }
 
 .ps-menu-label {
     font-size: 0.68rem;
     text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: rgba(163, 194, 187, 0.65);
-    padding: 0.85rem 0.85rem 0.35rem;
+    letter-spacing: 0.08em;
+    color: var(--ps-text-light);
+    padding: 0.85rem 0.9rem 0.35rem;
     font-weight: 700;
 }
 
@@ -143,55 +162,77 @@ body {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.68rem 1rem;
+    padding: 0.7rem 1rem;
     color: var(--ps-sidebar-text);
     text-decoration: none;
     border-radius: var(--ps-radius-sm);
     font-size: 0.88rem;
-    font-weight: 500;
+    font-weight: 600;
     margin-bottom: 0.25rem;
-    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: all 0.2s ease;
+}
+
+.ps-nav-link i {
+    color: var(--ps-primary);
+    font-size: 1rem;
+    transition: color 0.2s ease;
 }
 
 .ps-nav-link:hover {
-    color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.08);
-    transform: translateX(4px);
+    color: var(--ps-primary);
+    background-color: rgba(37, 122, 127, 0.08);
+    transform: translateX(3px);
 }
 
 .ps-nav-link.active {
     color: var(--ps-sidebar-text-active);
-    background-color: var(--ps-sidebar-item-active-bg);
-    font-weight: 700;
-    box-shadow: 0 4px 12px rgba(217, 249, 95, 0.25);
+    background: var(--ps-sidebar-item-active-bg);
+    box-shadow: 0 6px 16px rgba(31, 111, 116, 0.26);
+}
+
+.ps-nav-link.active i {
+    color: #ffffff;
 }
 
 .ps-sidebar-footer {
     padding: 0.9rem;
 }
 
+/* Teal Gradient Card di Kiri Bawah (Menyerupai kartu 'DON'T FORGET' di acuan) */
 .ps-upgrade-card {
-    background: linear-gradient(145deg, #164e42 0%, #0f3b31 100%);
-    border: 1px solid rgba(217, 249, 95, 0.2);
+    background: var(--ps-primary-gradient);
     border-radius: var(--ps-radius-md);
-    padding: 1rem;
-    position: relative;
-    overflow: hidden;
+    padding: 1.05rem;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(31, 111, 116, 0.25);
+}
+
+.ps-upgrade-card .btn-ps-lime {
+    background-color: #ffffff;
+    color: var(--ps-primary);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.ps-upgrade-card .btn-ps-lime:hover {
+    background-color: #f0f9f8;
+    color: var(--ps-primary-hover);
 }
 
 /* Main Area */
 .ps-main {
     flex: 1;
-    margin-left: calc(var(--ps-sidebar-width) + 16px);
+    margin-left: calc(var(--ps-sidebar-width) + 18px);
     display: flex;
     flex-direction: column;
     min-width: 0;
 }
 
-/* Floating Topbar */
+/* Frosted Topbar */
 .ps-topbar {
     height: var(--ps-topbar-height);
-    background-color: var(--ps-topbar-bg);
+    background: var(--ps-topbar-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--ps-card-border);
     border-radius: var(--ps-radius-md);
     padding: 0 1.5rem;
@@ -199,28 +240,28 @@ body {
     align-items: center;
     justify-content: space-between;
     box-shadow: var(--ps-card-shadow);
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.35rem;
 }
 
 .ps-search-box {
     position: relative;
-    width: 320px;
+    width: 310px;
 }
 
 .ps-search-box input {
     padding-left: 2.5rem;
     border-radius: 999px;
-    background-color: var(--ps-body-bg);
-    border: 1px solid transparent;
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(37, 122, 127, 0.15);
     font-size: 0.875rem;
-    height: 42px;
+    height: 40px;
     transition: all 0.2s ease;
 }
 
 .ps-search-box input:focus {
     background-color: #ffffff;
     border-color: var(--ps-primary);
-    box-shadow: 0 0 0 4px var(--ps-primary-soft);
+    box-shadow: 0 0 0 4px rgba(37, 122, 127, 0.12);
 }
 
 .ps-search-box i {
@@ -231,20 +272,24 @@ body {
     color: var(--ps-text-muted);
 }
 
-/* Content & Interactive Cards */
+/* Frosted Glass Cards & Interactive Stats */
 .ps-content {
     flex: 1;
 }
 
 .ps-card {
-    background-color: var(--ps-card-bg);
+    background: var(--ps-card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--ps-card-border);
     border-radius: var(--ps-radius-md);
     box-shadow: var(--ps-card-shadow);
 }
 
 .ps-stat-card {
-    background-color: var(--ps-card-bg);
+    background: var(--ps-card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--ps-card-border);
     border-radius: var(--ps-radius-md);
     padding: 1.25rem 1.35rem;
@@ -255,25 +300,31 @@ body {
 }
 
 .ps-stat-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 24px rgba(13, 51, 43, 0.08);
-    border-color: #b7d8cf;
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 12px 26px rgba(31, 111, 116, 0.1);
 }
 
-/* Highlighted Dark Green Card (Seperti kartu 'Antibiotics' di acuan) */
+/* Featured Teal Gradient Card (Seperti kartu kanan bawah di acuan) */
 .ps-stat-card.ps-card-featured {
-    background: linear-gradient(135deg, #134a3e 0%, #0d332b 100%);
+    background: var(--ps-primary-gradient);
     color: #ffffff;
-    border-color: #0d332b;
+    border: none;
+    box-shadow: 0 10px 24px rgba(31, 111, 116, 0.25);
 }
 
 .ps-stat-card.ps-card-featured .text-muted {
-    color: #a3c2bb !important;
+    color: rgba(255, 255, 255, 0.82) !important;
 }
 
 .ps-stat-card.ps-card-featured .ps-stat-icon {
-    background-color: var(--ps-lime);
-    color: var(--ps-lime-text);
+    background-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.ps-stat-card.ps-card-featured .ps-badge-lime {
+    background-color: #ffffff;
+    color: var(--ps-primary);
 }
 
 .ps-stat-icon {
@@ -285,55 +336,59 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     transition: transform 0.25s ease;
 }
 
 .ps-stat-card:hover .ps-stat-icon {
-    transform: scale(1.12) rotate(6deg);
+    transform: scale(1.1);
 }
 
-/* Playful Lime & Emerald Buttons */
-.btn-ps-lime {
-    background-color: var(--ps-lime);
-    border: none;
-    color: var(--ps-lime-text);
-    border-radius: 999px;
-    font-weight: 700;
-    padding: 0.5rem 1.15rem;
-    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+/* Variasi Lingkaran Ikon Pastel pada Kartu Statistik (Seperti ungu, pink, oranye, teal di acuan) */
+.row > div:nth-child(1) .ps-stat-card:not(.ps-card-featured) .ps-stat-icon {
+    background-color: #e4e6fb;
+    color: #5b63d3;
+}
+.row > div:nth-child(2) .ps-stat-card:not(.ps-card-featured) .ps-stat-icon {
+    background-color: #fde4ec;
+    color: #d9467a;
+}
+.row > div:nth-child(3) .ps-stat-card:not(.ps-card-featured) .ps-stat-icon {
+    background-color: #ffedd5;
+    color: #ea580c;
+}
+.row > div:nth-child(4) .ps-stat-card:not(.ps-card-featured) .ps-stat-icon {
+    background-color: #daf2ef;
+    color: #1f7a75;
 }
 
-.btn-ps-lime:hover {
-    background-color: var(--ps-lime-hover);
-    color: var(--ps-lime-text);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(217, 249, 95, 0.45);
-}
-
+/* Buttons */
+.btn-ps-lime,
 .btn-ps-primary {
-    background-color: var(--ps-primary);
-    border-color: var(--ps-primary);
+    background: var(--ps-primary-gradient);
+    border: none;
     color: #ffffff;
     border-radius: 999px;
     font-weight: 600;
-    padding: 0.5rem 1.15rem;
+    padding: 0.5rem 1.2rem;
+    box-shadow: 0 4px 12px rgba(31, 111, 116, 0.22);
     transition: all 0.2s ease;
 }
 
+.btn-ps-lime:hover,
 .btn-ps-primary:hover {
-    background-color: var(--ps-primary-hover);
-    border-color: var(--ps-primary-hover);
+    background: var(--ps-primary-hover);
     color: #ffffff;
     transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(31, 111, 116, 0.3);
 }
 
 .btn-ps-pill {
     border-radius: 999px;
-    border: 1px solid var(--ps-card-border);
-    background-color: #ffffff;
+    border: 1px solid rgba(37, 122, 127, 0.2);
+    background-color: rgba(255, 255, 255, 0.85);
     color: var(--ps-text-main);
-    font-weight: 500;
+    font-weight: 600;
     padding: 0.45rem 1rem;
     transition: all 0.2s ease;
 }
@@ -362,27 +417,29 @@ body {
     color: var(--ps-info-text);
 }
 .ps-badge-lime {
-    background-color: var(--ps-lime);
-    color: var(--ps-lime-text);
+    background-color: var(--ps-primary-soft);
+    color: var(--ps-primary);
 }
 
-/* Modern Rounded Table */
+/* Frosted Table */
 .ps-table thead th {
-    background-color: #f1f6f4;
+    background-color: rgba(37, 122, 127, 0.06);
     color: var(--ps-text-muted);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     font-weight: 700;
     border: none;
-    padding: 0.9rem 1rem;
+    padding: 0.85rem 1rem;
 }
 
 .ps-table thead th:first-child {
-    border-top-left-radius: 10px;
-    border-bottom-left-radius: 10px;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
 }
 .ps-table thead th:last-child {
-    border-top-right-radius: 10px;
-    border-bottom-right-radius: 10px;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
 }
 
 .ps-table tbody tr {
@@ -390,14 +447,14 @@ body {
 }
 
 .ps-table tbody tr:hover {
-    background-color: #f8fbfa;
+    background-color: rgba(255, 255, 255, 0.65);
 }
 
 .ps-table tbody td {
     padding: 0.9rem 1rem;
     vertical-align: middle;
     font-size: 0.88rem;
-    border-bottom: 1px solid #eef3f1;
+    border-bottom: 1px solid rgba(37, 122, 127, 0.08);
 }
 
 /* Responsive Mobile Drawer */
@@ -409,7 +466,8 @@ body {
         top: 0;
         bottom: 0;
         left: 0;
-        border-radius: 0 24px 24px 0;
+        border-radius: 0 26px 26px 0;
+        background: rgba(255, 255, 255, 0.95);
         transform: translateX(-105%);
     }
     .ps-sidebar.show {
