@@ -47,6 +47,17 @@ use App\Services\FeatureService;
         </a>
         @endif
 
+        @if(FeatureService::enabled('supplier_management'))
+        <a href="{{ route('suppliers.index') }}" class="ps-nav-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}">
+            <i class="bi bi-truck"></i>
+            <span>Data Supplier</span>
+        </a>
+        <a href="{{ route('supplier-comparison.index') }}" class="ps-nav-link {{ request()->routeIs('supplier-comparison.*') ? 'active' : '' }}">
+            <i class="bi bi-tags-fill"></i>
+            <span>Banding Harga Supplier</span>
+        </a>
+        @endif
+
         <div class="ps-menu-label">Supplier & Transaksi</div>
         @if(FeatureService::enabled('supplier_management'))
         <a href="{{ route('suppliers.index') }}" class="ps-nav-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}">
@@ -54,6 +65,7 @@ use App\Services\FeatureService;
             <span>Supplier & Harga</span>
         </a>
         @endif
+        
 
         @if(FeatureService::enabled('purchasing_management'))
         <a href="{{ route('purchasing.index') }}" class="ps-nav-link {{ request()->routeIs('purchasing.*') ? 'active' : '' }}">
