@@ -7,9 +7,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class SupplierPriceHistory extends Model
 {
+    protected $table = 'supplier_price_histories';
+
     protected $fillable = [
         'supplier_product_id',
-        'purchase_order_item_id',
         'old_price',
         'new_price',
         'diff_pct',
@@ -17,6 +18,7 @@ class SupplierPriceHistory extends Model
     ];
 
     protected $casts = [
+        'supplier_product_id' => 'integer',
         'old_price' => 'decimal:2',
         'new_price' => 'decimal:2',
         'diff_pct' => 'decimal:2',
@@ -26,10 +28,5 @@ class SupplierPriceHistory extends Model
     public function supplierProduct(): BelongsTo
     {
         return $this->belongsTo(SupplierProduct::class);
-    }
-
-    public function purchaseOrderItem(): BelongsTo
-    {
-        return $this->belongsTo(PurchaseOrderItem::class);
     }
 }

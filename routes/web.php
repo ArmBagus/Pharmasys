@@ -8,6 +8,7 @@ use App\Http\Controllers\Purchasing\PurchaseOrderController;
 use App\Http\Controllers\System\SettingsController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\User\UserManagementController;
+use App\Http\Controllers\SupplierController;
 
 Route::get('/', fn() => redirect()->route('login'));
 
@@ -51,7 +52,16 @@ Route::middleware('auth')->group(function () {
     Route::middleware('feature:sales_target_incentive')->get('/incentives', [DashboardController::class, 'index'])->name('incentives.index');
     Route::middleware('feature:standard_reporting')->get('/reports', [DashboardController::class, 'index'])->name('reports.index');
 
-    Route::get('/suppliers', [DashboardController::class, 'index'])->name('suppliers.index');
+   // Supplier Management
+    Route::get('/suppliers', [SupplierController::class, 'index'])->name('suppliers.index');
+    Route::post('/suppliers', [SupplierController::class, 'store'])->name('suppliers.store');
+    Route::put('/suppliers/{id}', [SupplierController::class, 'update'])->name('suppliers.update');
+    Route::delete('/suppliers/{id}', [SupplierController::class, 'destroy'])->name('suppliers.destroy');
+    Route::post('/suppliers/products', [SupplierController::class, 'storeProduct'])->name('suppliers.products.store');
+    Route::put('/suppliers/products/{id}', [SupplierController::class, 'updateProduct'])->name('suppliers.products.update');
+    Route::delete('/suppliers/products/{id}', [SupplierController::class, 'destroyProduct'])->name('suppliers.products.destroy');
+
+    Route::get('/purchasing', [DashboardController::class, 'index'])->name('purchasing.index');
     Route::get('/sales', [DashboardController::class, 'index'])->name('sales.index');
     Route::get('/notifications', [DashboardController::class, 'index'])->name('notifications.index');
 
