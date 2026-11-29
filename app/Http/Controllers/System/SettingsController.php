@@ -69,8 +69,8 @@ class SettingsController extends Controller
                 'branch_id'            => $branchId,
                 'subscription_plan_id' => $request->subscription_plan_id,
                 'status'               => 'active',
-                'start_date'           => now()->toDateString(),
-                'end_date'             => now()->addDays(30)->toDateString(),
+                'started_at'           => now()->toDateString(),
+                'expires_at'             => now()->addDays(30)->toDateString(),
                 'created_at'           => now(),
                 'updated_at'           => now(),
             ]);
