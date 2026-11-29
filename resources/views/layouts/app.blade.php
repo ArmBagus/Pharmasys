@@ -130,7 +130,15 @@
 
         .ps-reveal-item.is-visible {
             opacity: 1;
-            transform: translateY(0);
+            transform: none !important;
+        }
+
+        /* Pastikan Modal & Backdrop selalu di lapisan teratas dan bisa diklik */
+        .modal-backdrop {
+            z-index: 1090 !important;
+        }
+        .modal {
+            z-index: 1095 !important;
         }
 
         /* 4. Interactive Profile & Compact Mode Styles */

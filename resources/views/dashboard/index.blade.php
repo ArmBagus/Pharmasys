@@ -210,12 +210,12 @@
 </div>
 
 <!-- Modal Quick Preview Batch -->
-<div class="modal fade" id="batchPreviewModal" tabindex="-1">
+<div class="modal fade" id="batchPreviewModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-sm">
-        <div class="modal-content border-0 rounded-4 shadow">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
             <div class="modal-header border-0 pb-0">
                 <h6 class="modal-title fw-bold">Detail Batch</h6>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body small">
                 <div class="p-3 rounded-3 mb-3" style="background: var(--ps-primary-soft);">
@@ -285,11 +285,16 @@
             el.addEventListener('click', () => setFilter(el.dataset.quickFilter));
         });
 
+        // Pindahkan modal ke body agar selalu di atas backdrop & bisa diklik
         const previewModalEl = document.getElementById('batchPreviewModal');
-        if (previewModalEl && typeof bootstrap !== 'undefined') {
-            const previewModal = new bootstrap.Modal(previewModalEl);
+        if (previewModalEl) {
+            document.body.appendChild(previewModalEl);
+            const previewModal = bootstrap.Modal.getOrCreateInstance(previewModalEl);
+
             document.querySelectorAll('.btn-batch-preview').forEach(btn => {
-                btn.addEventListener('click', function() {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
                     document.getElementById('pvBatchNumber').textContent = '#' + this.dataset.batch;
                     document.getElementById('pvProductName').textContent = this.dataset.product;
                     document.getElementById('pvStock').textContent = this.dataset.stock;
