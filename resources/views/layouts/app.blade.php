@@ -170,6 +170,61 @@
             padding-bottom: 0.42rem !important;
             font-size: 0.82rem !important;
         }
+
+        /* 5. Sidebar Scrollable Navigation (Mencegah Menu Tertimpa Kartu Paket Enterprise) */
+        .ps-sidebar,
+        .ps-wrapper > aside {
+            display: flex !important;
+            flex-direction: column !important;
+            height: 100vh !important;
+            max-height: 100vh !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(31, 122, 117, 0.28) transparent;
+        }
+
+        .ps-sidebar::-webkit-scrollbar,
+        .ps-wrapper > aside::-webkit-scrollbar,
+        .ps-sidebar-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .ps-sidebar::-webkit-scrollbar-track,
+        .ps-wrapper > aside::-webkit-scrollbar-track,
+        .ps-sidebar-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .ps-sidebar::-webkit-scrollbar-thumb,
+        .ps-wrapper > aside::-webkit-scrollbar-thumb,
+        .ps-sidebar-scroll::-webkit-scrollbar-thumb {
+            background: rgba(31, 122, 117, 0.25);
+            border-radius: 999px;
+        }
+
+        .ps-sidebar::-webkit-scrollbar-thumb:hover,
+        .ps-wrapper > aside::-webkit-scrollbar-thumb:hover,
+        .ps-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(31, 122, 117, 0.45);
+        }
+
+        .ps-sidebar-scroll {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            padding-bottom: 0.75rem;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(31, 122, 117, 0.28) transparent;
+        }
+
+        .ps-sidebar-bottom-fixed {
+            flex-shrink: 0 !important;
+            position: static !important;
+            inset: auto !important;
+            margin-top: auto !important;
+        }
     </style>
 
     <script>
@@ -278,6 +333,30 @@
                     document.body.appendChild(event.target);
                 }
             });
+
+            // 6. Pastikan Area Menu Sidebar Bisa Di-scroll Tanpa Tertimpa Kartu Paket
+            const sidebarEl = document.querySelector('.ps-sidebar, .ps-wrapper > aside');
+            if (sidebarEl) {
+                const children = Array.from(sidebarEl.children);
+                children.forEach((child, index) => {
+                    const style = window.getComputedStyle(child);
+                    const isLastCard = index === children.length - 1 && index > 0;
+                    if (style.position === 'absolute' || style.position === 'fixed' || isLastCard) {
+                        child.classList.add('ps-sidebar-bottom-fixed');
+                    } else if (
+                        child.tagName === 'NAV' ||
+                        child.querySelector('a.nav-link, a[href]')
+                    ) {
+                        child.classList.add('ps-sidebar-scroll');
+                    }
+                });
+
+                sidebarEl.querySelectorAll('*').forEach(el => {
+                    if (window.getComputedStyle(el).position === 'absolute') {
+                        el.classList.add('ps-sidebar-bottom-fixed');
+                    }
+                });
+            }
         });
     </script>
 </body>

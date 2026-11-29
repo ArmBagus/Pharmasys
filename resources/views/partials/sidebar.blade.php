@@ -48,10 +48,6 @@ use App\Services\FeatureService;
         @endif
 
         @if(FeatureService::enabled('supplier_management'))
-        <a href="{{ route('suppliers.index') }}" class="ps-nav-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}">
-            <i class="bi bi-truck"></i>
-            <span>Data Supplier</span>
-        </a>
         <a href="{{ route('supplier-comparison.index') }}" class="ps-nav-link {{ request()->routeIs('supplier-comparison.*') ? 'active' : '' }}">
             <i class="bi bi-tags-fill"></i>
             <span>Banding Harga Supplier</span>
@@ -65,7 +61,6 @@ use App\Services\FeatureService;
             <span>Supplier & Harga</span>
         </a>
         @endif
-        
 
         @if(FeatureService::enabled('purchasing_management'))
         <a href="{{ route('purchasing.index') }}" class="ps-nav-link {{ request()->routeIs('purchasing.*') ? 'active' : '' }}">
@@ -81,13 +76,18 @@ use App\Services\FeatureService;
         </a>
         @endif
 
-        @if(FeatureService::enabled('sales_targets') || FeatureService::enabled('incentives'))
         <div class="ps-menu-label">Performa & Laporan</div>
+        @if(FeatureService::enabled('sales_targets') || FeatureService::enabled('incentives'))
         <a href="{{ route('incentives.index') }}" class="ps-nav-link {{ request()->routeIs('incentives.*') ? 'active' : '' }}">
             <i class="bi bi-trophy-fill"></i>
             <span>Target & Insentif</span>
         </a>
         @endif
+
+        <a href="{{ route('reports.index') }}" class="ps-nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}">
+            <i class="bi bi-bar-chart-line-fill"></i>
+            <span>Laporan & Analitik</span>
+        </a>
 
         <div class="ps-menu-label">Sistem</div>
         @if(FeatureService::enabled('notification_center'))
@@ -108,23 +108,23 @@ use App\Services\FeatureService;
         </a>
     </div>
 
-        <div class="ps-sidebar-footer">
-            <div class="ps-upgrade-card">
-                <div class="d-flex align-items-center gap-2 mb-2">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; background: rgba(255,255,255,0.2); color: #ffffff;">
-                        <i class="bi bi-stars"></i>
-                    </div>
-                    <div>
-                        <div class="text-white fw-bold lh-1" style="font-size: 0.85rem;">Paket {{ session('active_plan_name', 'Enterprise') }}</div>
-                        <small style="font-size: 0.68rem; color: rgba(255,255,255,0.8);">Status Langganan Aktif</small>
-                    </div>
+    <div class="ps-sidebar-footer">
+        <div class="ps-upgrade-card">
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; background: rgba(255,255,255,0.2); color: #ffffff;">
+                    <i class="bi bi-stars"></i>
                 </div>
-                <p class="mb-2" style="font-size: 0.74rem; color: rgba(255,255,255,0.88); line-height: 1.4;">
-                    Atur paket Basic, Pro, Enterprise atau sakelar fitur cabang di sini.
-                </p>
-                <a href="{{ route('settings.index') }}" class="btn btn-ps-lime btn-sm w-100 fw-bold" style="font-size: 0.78rem;">
-                    Kelola Paket & Toggle
-                </a>
+                <div>
+                    <div class="text-white fw-bold lh-1" style="font-size: 0.85rem;">Paket {{ session('active_plan_name', 'Enterprise') }}</div>
+                    <small style="font-size: 0.68rem; color: rgba(255,255,255,0.8);">Status Langganan Aktif</small>
+                </div>
             </div>
+            <p class="mb-2" style="font-size: 0.74rem; color: rgba(255,255,255,0.88); line-height: 1.4;">
+                Atur paket Basic, Pro, Enterprise atau sakelar fitur cabang di sini.
+            </p>
+            <a href="{{ route('settings.index') }}" class="btn btn-ps-lime btn-sm w-100 fw-bold" style="font-size: 0.78rem;">
+                Kelola Paket & Toggle
+            </a>
         </div>
+    </div>
 </aside>

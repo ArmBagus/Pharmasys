@@ -8,6 +8,8 @@ use App\Http\Controllers\Inventory\InventoryController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\Purchasing\PurchaseOrderController;
+use App\Http\Controllers\Report\ReportController;
+use App\Http\Controllers\Sales\SaleController;
 use App\Http\Controllers\Supplier\PriceComparisonController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\System\SettingsController;
@@ -64,9 +66,14 @@ Route::middleware('auth')->group(function () {
         Route::get('/{purchaseOrder}', [PurchaseOrderController::class, 'show'])->name('show');
     });
 
-    // Rute Modul Berikutnya (Dilindungi Feature Toggle Middleware)
+    // OWD Quick Access
     Route::middleware('feature:owd_quick_access')->get('/owd', [DashboardController::class, 'owd'])->name('owd.index');
-    Route::middleware('feature:standard_reporting')->get('/reports', [DashboardController::class, 'index'])->name('reports.index');
+
+    // Modul 3: Reporting & Analytics (Keuangan, Penjualan, Pembelian, FEFO & Export CSV)
+    Route::prefix('reports')->name('reports.')->group(function () {
+        Route::get('/', [ReportController::class, 'index'])->name('index');
+        Route::get('/export', [ReportController::class, 'export'])->name('export');
+    });
 
     // Supplier Management
     Route::get('/suppliers', [SupplierController::class, 'index'])->name('suppliers.index');
@@ -77,8 +84,14 @@ Route::middleware('auth')->group(function () {
     Route::put('/suppliers/products/{id}', [SupplierController::class, 'updateProduct'])->name('suppliers.products.update');
     Route::delete('/suppliers/products/{id}', [SupplierController::class, 'destroyProduct'])->name('suppliers.products.destroy');
 
-    // Placeholder Modul yang Belum Dibangun
-    Route::get('/sales', [DashboardController::class, 'index'])->name('sales.index');
+    // Modul 2: Sales Management (POS FEFO & Void Transaksi)
+    Route::prefix('sales')->name('sales.')->group(function () {
+        Route::get('/', [SaleController::class, 'index'])->name('index');
+        Route::get('/create', [SaleController::class, 'create'])->name('create');
+        Route::post('/', [SaleController::class, 'store'])->name('store');
+        Route::get('/{sale}', [SaleController::class, 'show'])->name('show');
+        Route::post('/{sale}/void', [SaleController::class, 'void'])->name('void');
+    });
 
     // Manajemen Pengguna & Hak Akses (RBAC)
     Route::get('/users', [UserManagementController::class, 'index'])->name('users.index');
