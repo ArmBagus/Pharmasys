@@ -124,12 +124,12 @@ class ProductController extends Controller
             'company_id'      => $companyId,
             'category_id'     => $validated['category_id'],
             'product_code'    => $validated['product_code'],
-            'barcode'         => $validated['barcode'],
+            'barcode'         => $validated['barcode'] ?? null,
             'product_name'    => $validated['product_name'],
-            'generic_name'    => $validated['generic_name'],
-            'brand'           => $validated['brand'],
-            'dosage_form'     => $validated['dosage_form'],
-            'strength'        => $validated['strength'],
+            'generic_name'    => $validated['generic_name'] ?? null,
+            'brand'           => $validated['brand'] ?? null,
+            'dosage_form'     => $validated['dosage_form'] ?? null,
+            'strength'        => $validated['strength'] ?? null,
             'unit'            => $validated['unit'],
             'selling_price'   => $validated['selling_price'],
             'minimum_stock'   => $validated['minimum_stock'],
@@ -167,12 +167,12 @@ class ProductController extends Controller
             ->where('company_id', $companyId)
             ->update([
                 'category_id'     => $validated['category_id'],
-                'barcode'         => $validated['barcode'],
+                'barcode'         => $validated['barcode'] ?? null,
                 'product_name'    => $validated['product_name'],
-                'generic_name'    => $validated['generic_name'],
-                'brand'           => $validated['brand'],
-                'dosage_form'     => $validated['dosage_form'],
-                'strength'        => $validated['strength'],
+                'generic_name'    => $validated['generic_name'] ?? null,
+                'brand'           => $validated['brand'] ?? null,
+                'dosage_form'     => $validated['dosage_form'] ?? null,
+                'strength'        => $validated['strength'] ?? null,
                 'unit'            => $validated['unit'],
                 'selling_price'   => $validated['selling_price'],
                 'minimum_stock'   => $validated['minimum_stock'],
@@ -201,7 +201,7 @@ class ProductController extends Controller
 
         $validated = $request->validate([
             'category_name' => ['required', 'string', 'max:100'],
-            'description'   => ['nullable', 'string'],
+            'description'   => $validated['description'] ?? null,
         ]);
 
         DB::table('categories')->insert([

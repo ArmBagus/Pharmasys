@@ -491,3 +491,348 @@ body {
     height: 1.35em;
     cursor: pointer;
 }
+
+/* Padatkan Sidebar agar semua menu muat dalam 1 layar tanpa scrollbar */
+.ps-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0.85rem 0.9rem !important;
+}
+
+.ps-sidebar-brand {
+    padding: 0.25rem 0.4rem 0.75rem !important;
+    margin-bottom: 0.25rem !important;
+    font-size: 1.05rem !important;
+}
+
+.ps-sidebar-menu {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+    scrollbar-width: none; /* Sembunyikan scrollbar di Firefox */
+}
+
+.ps-sidebar-menu::-webkit-scrollbar {
+    display: none; /* Sembunyikan scrollbar di Chrome/Edge */
+}
+
+.ps-menu-label {
+    font-size: 0.65rem !important;
+    margin-top: 0.45rem !important;
+    margin-bottom: 0.2rem !important;
+    padding-left: 0.65rem !important;
+}
+
+.ps-nav-link {
+    padding: 0.42rem 0.75rem !important;
+    margin-bottom: 0.1rem !important;
+    font-size: 0.82rem !important;
+}
+
+.ps-nav-link i {
+    font-size: 0.92rem !important;
+}
+
+/* Sidebar Proporsional 1 Layar Penuh Tanpa Scrollbar */
+.ps-sidebar {
+    position: fixed;
+    top: 16px;
+    bottom: 16px;
+    left: 16px;
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0.75rem 0.85rem !important;
+}
+
+.ps-sidebar-brand {
+    height: auto !important;
+    padding: 0.25rem 0.45rem 0.65rem !important;
+    margin-bottom: 0 !important;
+    font-size: 1.15rem !important;
+    flex-shrink: 0;
+}
+
+.ps-sidebar-menu {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 0 0.1rem !important;
+    overflow: hidden !important; /* Tidak bisa di-scroll down */
+}
+
+.ps-menu-label {
+    font-size: 0.62rem !important;
+    letter-spacing: 0.06em;
+    padding: 0.5rem 0.7rem 0.18rem !important;
+    margin: 0 !important;
+}
+
+.ps-menu-label:first-child {
+    padding-top: 0.15rem !important;
+}
+
+.ps-nav-link {
+    padding: 0.38rem 0.75rem !important;
+    margin-bottom: 1px !important;
+    font-size: 0.81rem !important;
+    border-radius: 10px !important;
+}
+
+.ps-nav-link i {
+    font-size: 0.9rem !important;
+}
+
+/* Kartu Paket Kompak (Tidak Lonjong) */
+.ps-sidebar-footer {
+    margin-top: auto !important;
+    padding: 0.5rem 0 0 !important;
+    flex-shrink: 0;
+}
+
+.ps-upgrade-card {
+    padding: 0.65rem 0.75rem !important;
+    border-radius: var(--ps-radius-sm) !important;
+}
+
+/* Sidebar Seimbang 1 Layar Penuh Tanpa Space Kosong & Tanpa Scrollbar */
+.ps-sidebar {
+    position: fixed;
+    top: 16px;
+    bottom: 16px;
+    left: 16px;
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0.9rem 0.9rem !important;
+}
+
+.ps-sidebar-brand {
+    height: auto !important;
+    padding: 0.3rem 0.5rem 0.85rem !important;
+    margin-bottom: 0 !important;
+    font-size: 1.2rem !important;
+    flex-shrink: 0;
+}
+
+.ps-sidebar-menu {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.15rem 0.1rem !important;
+    overflow: hidden !important;
+}
+
+.ps-menu-label {
+    font-size: 0.65rem !important;
+    letter-spacing: 0.06em;
+    padding: 0.55rem 0.75rem 0.2rem !important;
+    margin: 0 !important;
+}
+
+.ps-menu-label:first-child {
+    padding-top: 0.1rem !important;
+}
+
+.ps-nav-link {
+    padding: 0.5rem 0.85rem !important;
+    margin-bottom: 0 !important;
+    font-size: 0.84rem !important;
+    border-radius: 12px !important;
+}
+
+.ps-nav-link i {
+    font-size: 0.96rem !important;
+}
+
+/* Kartu Paket di Bagian Bawah Sidebar */
+.ps-sidebar-footer {
+    margin-top: 0.75rem !important;
+    padding: 0 !important;
+    flex-shrink: 0;
+}
+
+.ps-upgrade-card {
+    padding: 0.85rem 0.9rem !important;
+    border-radius: var(--ps-radius-md) !important;
+}
+
+.btn-ps-pill.active {
+    background: var(--ps-primary-gradient);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+/* Kontras Tombol di Dalam Kartu Paket Sidebar */
+.ps-upgrade-card .btn-ps-lime {
+    background: #ffffff !important;
+    color: var(--ps-primary) !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14) !important;
+}
+
+.ps-upgrade-card .btn-ps-lime:hover {
+    background: #e6f5f4 !important;
+    color: var(--ps-primary-hover) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Proporsi Kartu Statistik & Card Minimalis */
+.ps-stat-card {
+    padding: 0.9rem 1.1rem !important;
+    border-radius: 16px !important;
+}
+
+.ps-stat-card h2,
+.ps-stat-card h3 {
+    font-size: 1.45rem !important;
+    margin: 0.25rem 0 !important;
+}
+
+.ps-stat-icon {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 1rem !important;
+}
+
+/* Aksen Visual Halus agar Minimalis Tetap Berkarakter */
+.ps-stat-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(31, 122, 117, 0.14) !important;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.ps-stat-card::after {
+    content: "";
+    position: absolute;
+    right: -18px;
+    bottom: -18px;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(31, 122, 117, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.ps-stat-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(31, 122, 117, 0.35) !important;
+    box-shadow: 0 10px 24px rgba(31, 122, 117, 0.1) !important;
+}
+
+.ps-card {
+    border: 1px solid rgba(31, 122, 117, 0.1) !important;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.035) !important;
+}
+
+.ps-table thead th {
+    background-color: rgba(31, 122, 117, 0.05) !important;
+    color: #1f7a75 !important;
+    font-weight: 700;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid rgba(31, 122, 117, 0.14) !important;
+}
+
+.ps-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.ps-table tbody tr:hover {
+    background-color: rgba(31, 122, 117, 0.035) !important;
+}
+
+/* Topbar & Card Micro-Interactions */
+.ps-topbar {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.ps-stat-card {
+    border: 1px solid rgba(31, 122, 117, 0.12) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.ps-stat-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(31, 122, 117, 0.32) !important;
+    box-shadow: 0 10px 24px rgba(31, 122, 117, 0.08) !important;
+}
+
+.ps-card {
+    border: 1px solid rgba(31, 122, 117, 0.09) !important;
+}
+
+.ps-table thead th {
+    background-color: rgba(31, 122, 117, 0.045) !important;
+    color: #1f7a75 !important;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+/* Pastikan Dropdown Topbar & Card Selalu di Lapisan Paling Atas */
+.ps-topbar {
+    position: relative;
+    z-index: 1040 !important;
+}
+
+.ps-topbar .dropdown-menu,
+#topbarQuickJump {
+    z-index: 1060 !important;
+}
+
+/* Jangan potong dropdown di dalam card & pastikan card di bawah topbar */
+.ps-card,
+.ps-stat-card {
+    position: relative;
+    z-index: 1;
+}
+
+.ps-card .dropdown-menu {
+    z-index: 1050 !important;
+}
+
+/* Jika ada dropdown di dalam table-responsive, pastikan tidak terpotong */
+.table-responsive:has(.dropdown-menu.show) {
+    overflow: visible !important;
+}
+
+/* Animasi Lonceng Notifikasi saat Hover / Diklik */
+        @keyframes psBellRing {
+            0%, 100% { transform: rotate(0deg); }
+            20% { transform: rotate(15deg); }
+            40% { transform: rotate(-13deg); }
+            60% { transform: rotate(9deg); }
+            80% { transform: rotate(-7deg); }
+        }
+
+        .ps-bell-trigger {
+            transition: all 0.18s ease;
+        }
+        .ps-bell-trigger:hover,
+        .ps-bell-trigger[aria-expanded="true"] {
+            border-color: rgba(31, 122, 117, 0.4) !important;
+            background-color: #f4fbfa !important;
+            box-shadow: 0 4px 12px rgba(31, 122, 117, 0.1) !important;
+        }
+        .ps-bell-trigger:hover .ps-bell-icon,
+        .ps-bell-trigger[aria-expanded="true"] .ps-bell-icon {
+            display: inline-block;
+            color: #1f7a75;
+            animation: psBellRing 0.55s ease;
+        }

@@ -116,72 +116,6 @@ $lowStockFeatureActive = \App\Services\FeatureService::enabled('low_stock_alert'
                             </form>
                         </td>
                     </tr>
-
-                    <!-- Modal Edit Produk -->
-                    <div class="modal fade" id="editProductModal{{ $item->id }}" tabindex="-1">
-                        <div class="modal-dialog modal-lg">
-                            <form action="{{ route('products.update', $item->id) }}" method="POST" class="modal-content border-0 rounded-4">
-                                @csrf
-                                @method('PUT')
-                                <div class="modal-header border-0 pb-0">
-                                    <h6 class="modal-title fw-bold">Edit Produk: {{ $item->product_name }}</h6>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                </div>
-                                <div class="modal-body row g-3">
-                                    <div class="col-md-6">
-                                        <label class="form-label small fw-semibold">Nama Produk *</label>
-                                        <input type="text" name="product_name" class="form-control" value="{{ $item->product_name }}" required>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label small fw-semibold">Kategori *</label>
-                                        <select name="category_id" class="form-select" required>
-                                            @foreach($categories as $cat)
-                                            <option value="{{ $cat->id }}" {{ $item->category_id == $cat->id ? 'selected' : '' }}>{{ $cat->category_name }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label class="form-label small fw-semibold">Nama Generik</label>
-                                        <input type="text" name="generic_name" class="form-control" value="{{ $item->generic_name }}">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label class="form-label small fw-semibold">Pabrik / Brand</label>
-                                        <input type="text" name="brand" class="form-control" value="{{ $item->brand }}">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label class="form-label small fw-semibold">Barcode</label>
-                                        <input type="text" name="barcode" class="form-control" value="{{ $item->barcode }}">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label class="form-label small fw-semibold">Satuan Jual *</label>
-                                        <input type="text" name="unit" class="form-control" value="{{ $item->unit }}" required>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label class="form-label small fw-semibold">Harga Jual (Rp) *</label>
-                                        <input type="number" name="selling_price" class="form-control" value="{{ $item->selling_price }}" min="0" required>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label class="form-label small fw-semibold">Minimum Stok *</label>
-                                        <input type="number" name="minimum_stock" class="form-control" value="{{ $item->minimum_stock }}" min="0" required>
-                                    </div>
-                                    @if($coreFeatureActive)
-                                    <div class="col-12">
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" name="is_core_product" value="1" id="editCore{{ $item->id }}" {{ $item->is_core_product ? 'checked' : '' }}>
-                                            <label class="form-check-label small fw-semibold" for="editCore{{ $item->id }}">
-                                                Tandai sebagai Produk Inti (Prioritas Komparasi Harga & Stok)
-                                            </label>
-                                        </div>
-                                    </div>
-                                    @endif
-                                </div>
-                                <div class="modal-footer border-0 pt-0">
-                                    <button type="button" class="btn btn-ps-pill btn-sm" data-bs-dismiss="modal">Batal</button>
-                                    <button type="submit" class="btn btn-ps-primary btn-sm">Simpan Perubahan</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
                     @empty
                     <tr>
                         <td colspan="8" class="text-center text-muted py-4">Belum ada data produk ditemukan.</td>
@@ -191,6 +125,74 @@ $lowStockFeatureActive = \App\Services\FeatureService::enabled('low_stock_alert'
         </table>
     </div>
 </div>
+
+<!-- Modal Edit Produk (Di luar table-responsive agar tidak tertutup backdrop) -->
+@foreach($products as $item)
+<div class="modal fade" id="editProductModal{{ $item->id }}" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <form action="{{ route('products.update', $item->id) }}" method="POST" class="modal-content border-0 rounded-4">
+            @csrf
+            @method('PUT')
+            <div class="modal-header border-0 pb-0">
+                <h6 class="modal-title fw-bold">Edit Produk: {{ $item->product_name }}</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body row g-3">
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Nama Produk *</label>
+                    <input type="text" name="product_name" class="form-control" value="{{ $item->product_name }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Kategori *</label>
+                    <select name="category_id" class="form-select" required>
+                        @foreach($categories as $cat)
+                        <option value="{{ $cat->id }}" {{ $item->category_id == $cat->id ? 'selected' : '' }}>{{ $cat->category_name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Nama Generik</label>
+                    <input type="text" name="generic_name" class="form-control" value="{{ $item->generic_name }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Pabrik / Brand</label>
+                    <input type="text" name="brand" class="form-control" value="{{ $item->brand }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Barcode</label>
+                    <input type="text" name="barcode" class="form-control" value="{{ $item->barcode }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Satuan Jual *</label>
+                    <input type="text" name="unit" class="form-control" value="{{ $item->unit }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Harga Jual (Rp) *</label>
+                    <input type="number" name="selling_price" class="form-control" value="{{ $item->selling_price }}" min="0" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Minimum Stok *</label>
+                    <input type="number" name="minimum_stock" class="form-control" value="{{ $item->minimum_stock }}" min="0" required>
+                </div>
+                @if($coreFeatureActive)
+                <div class="col-12">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="is_core_product" value="1" id="editCore{{ $item->id }}" {{ $item->is_core_product ? 'checked' : '' }}>
+                        <label class="form-check-label small fw-semibold" for="editCore{{ $item->id }}">
+                            Tandai sebagai Produk Inti (Prioritas Komparasi Harga & Stok)
+                        </label>
+                    </div>
+                </div>
+                @endif
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-ps-pill btn-sm" data-bs-dismiss="modal">Batal</button>
+                <button type="submit" class="btn btn-ps-primary btn-sm">Simpan Perubahan</button>
+            </div>
+        </form>
+    </div>
+</div>
+@endforeach
 
 <!-- Modal Tambah Produk -->
 <div class="modal fade" id="addProductModal" tabindex="-1">

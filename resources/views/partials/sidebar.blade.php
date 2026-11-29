@@ -85,29 +85,34 @@ use App\Services\FeatureService;
         </a>
         @endif
 
+        <a href="{{ route('users.index') }}" class="ps-nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
+            <i class="bi bi-people-fill"></i>
+            <span>Manajemen User</span>
+        </a>
+
         <a href="{{ route('settings.index') }}" class="ps-nav-link {{ request()->routeIs('settings.*') ? 'active' : '' }}">
             <i class="bi bi-sliders"></i>
             <span>Pengaturan & Paket</span>
         </a>
     </div>
 
-    <div class="ps-sidebar-footer">
-        <div class="ps-upgrade-card">
-            <div class="d-flex align-items-center gap-2 mb-2">
-                <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; background: rgba(255,255,255,0.2); color: #ffffff;">
-                    <i class="bi bi-stars"></i>
+        <div class="ps-sidebar-footer">
+            <div class="ps-upgrade-card">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; background: rgba(255,255,255,0.2); color: #ffffff;">
+                        <i class="bi bi-stars"></i>
+                    </div>
+                    <div>
+                        <div class="text-white fw-bold lh-1" style="font-size: 0.85rem;">Paket {{ session('active_plan_name', 'Enterprise') }}</div>
+                        <small style="font-size: 0.68rem; color: rgba(255,255,255,0.8);">Status Langganan Aktif</small>
+                    </div>
                 </div>
-                <div>
-                    <div class="text-white fw-bold lh-1" style="font-size: 0.85rem;">Paket {{ session('active_plan_name', 'Enterprise') }}</div>
-                    <small style="font-size: 0.68rem; color: rgba(255,255,255,0.8);">Status Langganan Aktif</small>
-                </div>
+                <p class="mb-2" style="font-size: 0.74rem; color: rgba(255,255,255,0.88); line-height: 1.4;">
+                    Atur paket Basic, Pro, Enterprise atau sakelar fitur cabang di sini.
+                </p>
+                <a href="{{ route('settings.index') }}" class="btn btn-ps-lime btn-sm w-100 fw-bold" style="font-size: 0.78rem;">
+                    Kelola Paket & Toggle
+                </a>
             </div>
-            <p class="mb-2" style="font-size: 0.74rem; color: rgba(255,255,255,0.88); line-height: 1.4;">
-                Atur paket Basic, Pro, Enterprise atau sakelar fitur cabang di sini.
-            </p>
-            <a href="{{ route('settings.index') }}" class="btn btn-ps-lime btn-sm w-100 fw-bold" style="font-size: 0.78rem;">
-                Kelola Paket & Toggle
-            </a>
         </div>
-    </div>
 </aside>

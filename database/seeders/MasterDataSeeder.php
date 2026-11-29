@@ -93,5 +93,29 @@ class MasterDataSeeder extends Seeder
                 ['is_enabled' => 1, 'created_at' => now(), 'updated_at' => now()]
             );
         }
+
+        // 7. Default Categories untuk setiap perusahaan
+        $defaultCategories = [
+            ['category_code' => 'CAT-OTC', 'category_name' => 'Obat Bebas (OTC)', 'description' => 'Obat yang dapat dibeli bebas tanpa resep dokter'],
+            ['category_code' => 'CAT-KRS', 'category_name' => 'Obat Keras', 'description' => 'Obat wajib dengan resep dokter'],
+            ['category_code' => 'CAT-ABT', 'category_name' => 'Antibiotik', 'description' => 'Obat anti-infeksi bakteri'],
+            ['category_code' => 'CAT-VIT', 'category_name' => 'Vitamin & Suplemen', 'description' => 'Multivitamin dan suplemen kesehatan'],
+            ['category_code' => 'CAT-ALK', 'category_name' => 'Alat Kesehatan', 'description' => 'Masker, perban, termometer, dan alat medis habis pakai'],
+        ];
+
+        foreach ([1, 2] as $companyId) {
+            foreach ($defaultCategories as $cat) {
+                DB::table('categories')->updateOrInsert(
+                    ['company_id' => $companyId, 'category_code' => $cat['category_code']],
+                    [
+                        'category_name' => $cat['category_name'],
+                        'description'   => $cat['description'],
+                        'is_active'     => 1,
+                        'created_at'    => now(),
+                        'updated_at'    => now(),
+                    ]
+                );
+            }
+        }
     }
 }

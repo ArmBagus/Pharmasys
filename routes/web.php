@@ -6,6 +6,7 @@ use App\Http\Controllers\Inventory\InventoryController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\System\SettingsController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\User\UserManagementController;
 
 Route::get('/', fn() => redirect()->route('login'));
 
@@ -36,7 +37,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/inventory/adjustment', [InventoryController::class, 'storeAdjustment'])->name('inventory.adjustment');
 
     // Rute Modul Berikutnya (Dilindungi Feature Toggle Middleware)
-    Route::middleware('feature:owd_quick_access')->get('/owd', [DashboardController::class, 'index'])->name('owd.index');
+    Route::middleware('feature:owd_quick_access')->get('/owd', [DashboardController::class, 'owd'])->name('owd.index');
     Route::middleware('feature:expiry_monitoring')->get('/expiry', [DashboardController::class, 'index'])->name('expiry.index');
     Route::middleware('feature:sales_target_incentive')->get('/incentives', [DashboardController::class, 'index'])->name('incentives.index');
     Route::middleware('feature:standard_reporting')->get('/reports', [DashboardController::class, 'index'])->name('reports.index');
@@ -45,4 +46,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/purchasing', [DashboardController::class, 'index'])->name('purchasing.index');
     Route::get('/sales', [DashboardController::class, 'index'])->name('sales.index');
     Route::get('/notifications', [DashboardController::class, 'index'])->name('notifications.index');
+
+    // Manajemen Pengguna & Hak Akses (RBAC)
+    Route::get('/users', [UserManagementController::class, 'index'])->name('users.index');
+    Route::post('/users', [UserManagementController::class, 'store'])->name('users.store');
+    Route::put('/users/{id}', [UserManagementController::class, 'update'])->name('users.update');
+    Route::patch('/users/{id}/toggle-status', [UserManagementController::class, 'toggleStatus'])->name('users.toggle-status');
 });
