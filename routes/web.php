@@ -6,6 +6,8 @@ use App\Http\Controllers\Inventory\InventoryController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\System\SettingsController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\IncentiveController;
+use App\Http\Controllers\NotificationController;
 
 Route::get('/', fn() => redirect()->route('login'));
 
@@ -45,4 +47,21 @@ Route::middleware('auth')->group(function () {
     Route::get('/purchasing', [DashboardController::class, 'index'])->name('purchasing.index');
     Route::get('/sales', [DashboardController::class, 'index'])->name('sales.index');
     Route::get('/notifications', [DashboardController::class, 'index'])->name('notifications.index');
+
+    // Modul J & K: Target Penjualan & Insentif
+Route::prefix('incentives')->name('incentives.')->group(function () {
+    Route::get('/', [IncentiveController::class, 'index'])->name('index');
+    Route::post('/targets', [IncentiveController::class, 'storeTarget'])->name('targets.store');
+    Route::post('/targets/{target}/recalculate', [IncentiveController::class, 'recalculate'])->name('targets.recalculate');
+    Route::delete('/targets/{target}', [IncentiveController::class, 'destroyTarget'])->name('targets.destroy');
+    Route::patch('/records/{record}/status', [IncentiveController::class, 'updateStatus'])->name('records.status');
+});
+
+// Modul L: Notification Center
+Route::prefix('notifications')->name('notifications.')->group(function () {
+    Route::get('/', [NotificationController::class, 'index'])->name('index');
+    Route::post('/{notification}/read', [NotificationController::class, 'markAsRead'])->name('read');
+    Route::post('/read-all', [NotificationController::class, 'markAllAsRead'])->name('read-all');
+    Route::delete('/{notification}', [NotificationController::class, 'destroy'])->name('destroy');
+});
 });
