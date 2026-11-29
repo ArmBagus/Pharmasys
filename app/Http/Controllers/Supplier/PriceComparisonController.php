@@ -71,7 +71,7 @@ class PriceComparisonController extends Controller
             }
         }
 
-        return view('suppliers.price-comparison', compact(
+        return view('supplier.price-comparison', compact(
             'products',
             'suppliers',
             'comparisons',
