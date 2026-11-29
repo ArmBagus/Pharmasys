@@ -8,6 +8,8 @@ use App\Http\Controllers\Purchasing\PurchaseOrderController;
 use App\Http\Controllers\System\SettingsController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\User\UserManagementController;
+use App\Http\Controllers\Expiry\ExpiryController;
+use App\Http\Controllers\Supplier\PriceComparisonController;
 
 Route::get('/', fn() => redirect()->route('login'));
 
@@ -36,6 +38,20 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
     Route::post('/inventory/adjustment', [InventoryController::class, 'storeAdjustment'])->name('inventory.adjustment');
+
+    // Fitur 8: Expiry Date Management 
+    Route::middleware('feature:expiry_monitoring')->group(function () {
+        Route::get('/expiry', [ExpiryController::class, 'index'])->name('expiry.index');
+        Route::post('/expiry/{id}/dispose', [ExpiryController::class, 'disposeBatch'])->name('expiry.dispose');
+    });
+
+    // Fitur 6: Supplier Price Comparison 
+    Route::middleware('feature:supplier_management')->group(function () {
+        Route::get('/supplier-comparison', [PriceComparisonController::class, 'index'])->name('supplier-comparison.index');
+        Route::post('/supplier-comparison', [PriceComparisonController::class, 'store'])->name('supplier-comparison.store');
+        Route::post('/supplier-comparison/{id}/preferred', [PriceComparisonController::class, 'setPreferred'])->name('supplier-comparison.preferred');
+        Route::delete('/supplier-comparison/{id}', [PriceComparisonController::class, 'destroy'])->name('supplier-comparison.destroy');
+    });
 
     // Modul 1: Purchasing & Faktur Pembelian (Deteksi Selisih Harga >= 40%)
     Route::prefix('purchasing')->name('purchasing.')->group(function () {
