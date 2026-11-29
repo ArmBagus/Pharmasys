@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\Inventory\InventoryController;
 use App\Http\Controllers\Product\ProductController;
+use App\Http\Controllers\Purchasing\PurchaseOrderController;
 use App\Http\Controllers\System\SettingsController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\User\UserManagementController;
@@ -36,6 +37,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
     Route::post('/inventory/adjustment', [InventoryController::class, 'storeAdjustment'])->name('inventory.adjustment');
 
+    // Modul 1: Purchasing & Faktur Pembelian (Deteksi Selisih Harga >= 40%)
+    Route::prefix('purchasing')->name('purchasing.')->group(function () {
+        Route::get('/', [PurchaseOrderController::class, 'index'])->name('index');
+        Route::get('/create', [PurchaseOrderController::class, 'create'])->name('create');
+        Route::post('/', [PurchaseOrderController::class, 'store'])->name('store');
+        Route::get('/{purchaseOrder}', [PurchaseOrderController::class, 'show'])->name('show');
+    });
+
     // Rute Modul Berikutnya (Dilindungi Feature Toggle Middleware)
     Route::middleware('feature:owd_quick_access')->get('/owd', [DashboardController::class, 'owd'])->name('owd.index');
     Route::middleware('feature:expiry_monitoring')->get('/expiry', [DashboardController::class, 'index'])->name('expiry.index');
@@ -43,7 +52,6 @@ Route::middleware('auth')->group(function () {
     Route::middleware('feature:standard_reporting')->get('/reports', [DashboardController::class, 'index'])->name('reports.index');
 
     Route::get('/suppliers', [DashboardController::class, 'index'])->name('suppliers.index');
-    Route::get('/purchasing', [DashboardController::class, 'index'])->name('purchasing.index');
     Route::get('/sales', [DashboardController::class, 'index'])->name('sales.index');
     Route::get('/notifications', [DashboardController::class, 'index'])->name('notifications.index');
 
