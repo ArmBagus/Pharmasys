@@ -52,13 +52,29 @@ class SettingsController extends Controller
 
         $branchId = session('active_branch_id', 1);
 
-        DB::table('branch_subscriptions')
+        $existing = DB::table('branch_subscriptions')
             ->where('branch_id', $branchId)
             ->where('status', 'active')
-            ->update([
+            ->first();
+
+        if ($existing) {
+            DB::table('branch_subscriptions')
+                ->where('id', $existing->id)
+                ->update([
+                    'subscription_plan_id' => $request->subscription_plan_id,
+                    'updated_at'           => now(),
+                ]);
+        } else {
+            DB::table('branch_subscriptions')->insert([
+                'branch_id'            => $branchId,
                 'subscription_plan_id' => $request->subscription_plan_id,
+                'status'               => 'active',
+                'start_date'           => now()->toDateString(),
+                'end_date'             => now()->addDays(30)->toDateString(),
+                'created_at'           => now(),
                 'updated_at'           => now(),
             ]);
+        }
 
         FeatureService::refreshSessionFeatures($branchId);
 
@@ -72,7 +88,13 @@ class SettingsController extends Controller
         ]);
 
         $branchId = session('active_branch_id', 1);
-        $activePlanId = session('active_plan_id', 1);
+
+        $activeSubscription = DB::table('branch_subscriptions')
+            ->where('branch_id', $branchId)
+            ->where('status', 'active')
+            ->first();
+
+        $activePlanId = $activeSubscription->subscription_plan_id ?? session('active_plan_id', 1);
 
         $existing = DB::table('plan_features')
             ->where('subscription_plan_id', $activePlanId)

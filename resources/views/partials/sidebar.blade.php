@@ -26,14 +26,19 @@ use App\Services\FeatureService;
         @endif
 
         <div class="ps-menu-label">Master & Inventori</div>
+        @if(FeatureService::enabled('product_catalog'))
         <a href="{{ route('products.index') }}" class="ps-nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}">
             <i class="bi bi-box2-heart-fill"></i>
             <span>Produk & Kategori</span>
         </a>
+        @endif
+
+        @if(FeatureService::enabled('inventory_fefo'))
         <a href="{{ route('inventory.index') }}" class="ps-nav-link {{ request()->routeIs('inventory.*') ? 'active' : '' }}">
             <i class="bi bi-layers-fill"></i>
             <span>Stok & Batch</span>
         </a>
+        @endif
 
         @if(FeatureService::enabled('expiry_monitoring'))
         <a href="{{ route('expiry.index') }}" class="ps-nav-link {{ request()->routeIs('expiry.*') ? 'active' : '' }}">
@@ -43,39 +48,43 @@ use App\Services\FeatureService;
         @endif
 
         <div class="ps-menu-label">Supplier & Transaksi</div>
+        @if(FeatureService::enabled('supplier_management'))
         <a href="{{ route('suppliers.index') }}" class="ps-nav-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}">
             <i class="bi bi-truck"></i>
             <span>Supplier & Harga</span>
         </a>
+        @endif
+
+        @if(FeatureService::enabled('purchasing_management'))
         <a href="{{ route('purchasing.index') }}" class="ps-nav-link {{ request()->routeIs('purchasing.*') ? 'active' : '' }}">
             <i class="bi bi-bag-plus-fill"></i>
             <span>Pembelian</span>
         </a>
+        @endif
+
+        @if(FeatureService::enabled('pos_sales'))
         <a href="{{ route('sales.index') }}" class="ps-nav-link {{ request()->routeIs('sales.*') ? 'active' : '' }}">
             <i class="bi bi-cart-check-fill"></i>
             <span>Penjualan (POS)</span>
         </a>
+        @endif
 
+        @if(FeatureService::enabled('sales_targets') || FeatureService::enabled('incentives'))
         <div class="ps-menu-label">Performa & Laporan</div>
-        @if(FeatureService::enabled('sales_target_incentive'))
         <a href="{{ route('incentives.index') }}" class="ps-nav-link {{ request()->routeIs('incentives.*') ? 'active' : '' }}">
             <i class="bi bi-trophy-fill"></i>
             <span>Target & Insentif</span>
         </a>
         @endif
 
-        @if(FeatureService::enabled('standard_reporting'))
-        <a href="{{ route('reports.index') }}" class="ps-nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}">
-            <i class="bi bi-pie-chart-fill"></i>
-            <span>Laporan</span>
-        </a>
-        @endif
-
         <div class="ps-menu-label">Sistem</div>
+        @if(FeatureService::enabled('notification_center'))
         <a href="{{ route('notifications.index') }}" class="ps-nav-link {{ request()->routeIs('notifications.*') ? 'active' : '' }}">
             <i class="bi bi-bell-fill"></i>
             <span>Notifikasi</span>
         </a>
+        @endif
+
         <a href="{{ route('settings.index') }}" class="ps-nav-link {{ request()->routeIs('settings.*') ? 'active' : '' }}">
             <i class="bi bi-sliders"></i>
             <span>Pengaturan & Paket</span>

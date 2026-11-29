@@ -38,6 +38,7 @@ $unreadCount = \Illuminate\Support\Facades\DB::table('notifications')
         @endif
 
         <!-- Notification Bell -->
+        @if(\App\Services\FeatureService::enabled('notification_center'))
         <a href="{{ route('notifications.index') }}" class="btn btn-light border rounded-circle position-relative d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
             <i class="bi bi-bell"></i>
             @if($unreadCount > 0)
@@ -46,6 +47,7 @@ $unreadCount = \Illuminate\Support\Facades\DB::table('notifications')
             </span>
             @endif
         </a>
+        @endif
 
         <!-- User Profile Dropdown -->
         <div class="dropdown">

@@ -30,9 +30,9 @@ class MasterDataSeeder extends Seeder
 
         // 4. Subscription Plans
         $plans = [
-            ['id' => 1, 'plan_code' => 'STARTER', 'plan_name' => 'Starter', 'price' => 250000, 'description' => 'Operasional dasar apotek & inventori FEFO.'],
-            ['id' => 2, 'plan_code' => 'PRO', 'plan_name' => 'Professional', 'price' => 500000, 'description' => 'Komparasi harga supplier, target sales & notifikasi.'],
-            ['id' => 3, 'plan_code' => 'ENTERPRISE', 'plan_name' => 'Enterprise', 'price' => 950000, 'description' => 'Akses penuh seluruh 12 modul & analitik multi-cabang.'],
+            ['id' => 1, 'plan_code' => 'BASIC', 'plan_name' => 'Basic', 'price' => 500000, 'description' => 'Operasional dasar apotek, stok FEFO & kasir POS.'],
+            ['id' => 2, 'plan_code' => 'PRO', 'plan_name' => 'Professional', 'price' => 1500000, 'description' => 'Monitoring kedaluwarsa, komparasi harga supplier & notifikasi.'],
+            ['id' => 3, 'plan_code' => 'ENTERPRISE', 'plan_name' => 'Enterprise', 'price' => 3000000, 'description' => 'Akses penuh seluruh 12 modul, insentif & OWD Quick Access.'],
         ];
         foreach ($plans as $p) {
             DB::table('subscription_plans')->updateOrInsert(['id' => $p['id']], array_merge($p, ['is_active' => 1, 'created_at' => now(), 'updated_at' => now()]));
@@ -61,8 +61,33 @@ class MasterDataSeeder extends Seeder
             ['id' => 11, 'feature_key' => 'notification_center', 'feature_name' => 'Notification Center', 'description' => 'Pusat notifikasi stok & kedaluwarsa'],
             ['id' => 12, 'feature_key' => 'owd_quick_access', 'feature_name' => 'OWD Quick Access', 'description' => 'Akses cepat obat wajib apotek / fast-moving'],
         ];
+        // Fitur default per paket
+        $starterFeatureIds = [1, 2, 3, 4, 6, 7, 8]; // Operasional dasar, katalog, FEFO, supplier, purchasing, exp, POS
+        $proFeatureIds     = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11]; // + Komparasi harga, target sales, notifikasi
+
+        // Fitur default per paket
+        $basicFeatureIds = [1, 2, 3, 4, 6, 8]; // Core, Produk, FEFO, Supplier, Pembelian, POS
+        $proFeatureIds   = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11]; // + Komparasi harga, Kedaluwarsa, Target sales, Notifikasi
+
         foreach ($features as $f) {
-            DB::table('features')->updateOrInsert(['id' => $f['id']], array_merge($f, ['is_active' => 1, 'created_at' => now(), 'updated_at' => now()]));
+            DB::table('features')->updateOrInsert(
+                ['id' => $f['id']],
+                array_merge($f, ['is_active' => 1, 'created_at' => now(), 'updated_at' => now()])
+            );
+
+            // Plan 1: Basic
+            DB::table('plan_features')->updateOrInsert(
+                ['subscription_plan_id' => 1, 'feature_id' => $f['id']],
+                ['is_enabled' => in_array($f['id'], $basicFeatureIds) ? 1 : 0, 'created_at' => now(), 'updated_at' => now()]
+            );
+
+            // Plan 2: Professional
+            DB::table('plan_features')->updateOrInsert(
+                ['subscription_plan_id' => 2, 'feature_id' => $f['id']],
+                ['is_enabled' => in_array($f['id'], $proFeatureIds) ? 1 : 0, 'created_at' => now(), 'updated_at' => now()]
+            );
+
+            // Plan 3: Enterprise (Semua 12 fitur aktif)
             DB::table('plan_features')->updateOrInsert(
                 ['subscription_plan_id' => 3, 'feature_id' => $f['id']],
                 ['is_enabled' => 1, 'created_at' => now(), 'updated_at' => now()]
