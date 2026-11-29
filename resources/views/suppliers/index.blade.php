@@ -361,11 +361,11 @@
                                     <td>{{ $index + 1 }}</td>
                                     <td class="fw-semibold">{{ $item->supplier_name }}</td>
                                     <td>{{ $item->product_name }}</td>
-                                    <td>{{ $item->sku }}</td>
-                                    <td>{{ $item->supplier_unit }}</td>
-                                    <td>{{ $item->unit_multiplier }} unit</td>
-                                    <td>Rp {{ number_format($item->latest_price, 0, ',', '.') }}</td>
-                                    <td>Rp {{ number_format($item->normalized_unit_price, 0, ',', '.') }}</td>
+                                    <td>{{ $item->product_code ?? '-' }}</td>
+                                    <td>{{ $item->supplier_unit ?? ($item->unit ?? '-') }}</td>
+                                    <td>{{ $item->unit_multiplier ?? 1 }} unit</td>
+                                    <td>Rp {{ number_format($item->latest_price ?? 0, 0, ',', '.') }}</td>
+                                    <td>Rp {{ number_format($item->normalized_unit_price ?? 0, 0, ',', '.') }}</td>
                                     <td>
                                         @if($item->is_preferred)
                                             <span class="badge bg-warning-subtle text-warning-emphasis">
@@ -415,20 +415,20 @@
                                                     <div class="mb-3">
                                                         <label class="form-label">Satuan Supplier *</label>
                                                         <input type="text" name="supplier_unit" class="form-control"
-                                                               value="{{ $item->supplier_unit }}" required>
+                                                               value="{{ $item->supplier_unit ?? ($item->unit ?? '-') }}" required>
                                                     </div>
 
                                                     <div class="mb-3">
                                                         <label class="form-label">Jumlah Unit dalam Satuan *</label>
                                                         <input type="number" name="unit_multiplier" class="form-control"
-                                                               min="1" value="{{ $item->unit_multiplier }}" required>
+                                                               min="1" value="{{ $item->unit_multiplier ?? 1 }} unit" required>
                                                         <small class="text-muted">Contoh: 1 dus berisi 10 unit, isi 10.</small>
                                                     </div>
 
                                                     <div class="mb-3">
                                                         <label class="form-label">Harga Terbaru *</label>
                                                         <input type="number" name="latest_price" class="form-control"
-                                                               min="0" step="0.01" value="{{ $item->latest_price }}" required>
+                                                               min="0" step="0.01" value="{{ $item->latest_price ?? 0 }}" required>
                                                     </div>
 
                                                     <div class="form-check">
@@ -493,7 +493,7 @@
                                     <td>{{ \Carbon\Carbon::parse($history->created_at)->format('d/m/Y H:i') }}</td>
                                     <td class="fw-semibold">{{ $history->supplier_name }}</td>
                                     <td>{{ $history->product_name }}</td>
-                                    <td>{{ $history->sku }}</td>
+                                    <td>{{ $history->product_code ?? '-' }}</td>
                                     <td>Rp {{ number_format($history->old_price, 0, ',', '.') }}</td>
                                     <td>Rp {{ number_format($history->new_price, 0, ',', '.') }}</td>
                                     <td>
@@ -621,7 +621,7 @@
                             <option value="">Pilih Produk</option>
                             @foreach($products as $product)
                                 <option value="{{ $product->id }}">
-                                    {{ $product->product_name }} ({{ $product->sku }})
+                                    {{ $product->product_name }} ({{ $product->product_code ?? '-' }})
                                 </option>
                             @endforeach
                         </select>

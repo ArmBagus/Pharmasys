@@ -55,7 +55,7 @@
                 badgeClass="ps-badge-danger"
                 badgeText="FEFO Alert" />
         </div>
-        <div class="col-6 col-xl-3" onclick="window.location='{{ route('suppliers.index') }}'" style="cursor: pointer;" title="Buka daftar supplier">
+        <div class="col-6 col-xl-3" onclick="window.location='{{ route('suppliers.index') }}';" style="cursor: pointer;" title="Buka daftar supplier">
             <x-stat-card
                 title="Supplier PBF"
                 :value="number_format($stats['total_suppliers'] ?? 0)"

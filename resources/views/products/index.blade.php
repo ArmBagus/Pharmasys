@@ -88,12 +88,12 @@ $lowStockFeatureActive = \App\Services\FeatureService::enabled('low_stock_alert'
                                 <span class="badge rounded-pill ps-badge-lime ms-1" style="font-size: 0.68rem;">★ Inti</span>
                                 @endif
                             </div>
-                            <small class="text-muted">{{ $item->generic_name ?? '-' }} • {{ $item->brand ?? '-' }}</small>
+                            <small class="text-muted">{{ $item->generic_name ?? '-' }} • {{ $item->brand ?? 'umum' }}</small>
                         </td>
                         <td><span class="badge rounded-pill bg-light text-dark border">{{ $item->category_name }}</span></td>
-                        <td class="fw-semibold">Rp {{ number_format($item->selling_price, 0, ',', '.') }} / {{ $item->unit }}</td>
-                        <td class="fw-bold {{ $isLow ? 'text-danger' : '' }}">{{ number_format($item->total_stock) }} {{ $item->unit }}</td>
-                        <td class="text-muted">{{ $item->minimum_stock }} {{ $item->unit }}</td>
+                        <td class="fw-semibold">Rp {{ number_format($item->selling_price ?? 0, 0, ',', '.') }} / {{ $item->unit ?? '-' }}</td>
+                        <td class="fw-bold {{ $isLow ? 'text-danger' : '' }}">{{ number_format($item->total_stock ?? 0) }} {{ $item->unit ?? '-' }}</td>
+                        <td class="text-muted">{{ $item->minimum_stock ?? 0 }} {{ $item->unit ?? '-' }}</td>
                         <td>
                             @if($item->total_stock == 0)
                             <span class="badge rounded-pill ps-badge-danger">Out of Stock</span>

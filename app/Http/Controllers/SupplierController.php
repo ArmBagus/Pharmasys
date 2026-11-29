@@ -45,7 +45,7 @@ class SupplierController extends Controller
                 'supplier_products.*',
                 'suppliers.supplier_name',
                 'products.product_name',
-                'products.sku'
+                'products.product_code'
             )
             ->orderBy('suppliers.supplier_name')
             ->orderBy('products.product_name')
@@ -65,7 +65,7 @@ class SupplierController extends Controller
                 'supplier_price_histories.*',
                 'suppliers.supplier_name',
                 'products.product_name',
-                'products.sku'
+                'products.product_code'
             )
             ->orderByDesc('supplier_price_histories.created_at')
             ->limit(100)

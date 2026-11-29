@@ -5,10 +5,10 @@ use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\Inventory\InventoryController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\Purchasing\PurchaseOrderController;
-use App\Http\Controllers\System\SettingsController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\User\UserManagementController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\System\SettingsController;
+use App\Http\Controllers\User\UserManagementController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn() => redirect()->route('login'));
 
@@ -21,14 +21,14 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Tahap 3B: Settings, Subscription Switcher, Feature Toggles & Multi-Branch Switcher
+    // Settings, Subscription Switcher, Feature Toggles & Multi-Branch Switcher
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
     Route::post('/settings/switch-plan', [SettingsController::class, 'switchPlan'])->name('settings.switch-plan');
     Route::post('/settings/toggle-feature', [SettingsController::class, 'toggleFeature'])->name('settings.toggle-feature');
     Route::post('/settings/switch-branch', [SettingsController::class, 'switchBranch'])->name('settings.switch-branch');
     Route::post('/settings/branch-rules', [SettingsController::class, 'updateBranchSettings'])->name('settings.update-branch');
 
-    // Tahap 4: Master Produk, Kategori & Inventori Batch FEFO
+    // Master Produk, Kategori & Inventori Batch FEFO
     Route::get('/products', [ProductController::class, 'index'])->name('products.index');
     Route::post('/products', [ProductController::class, 'store'])->name('products.store');
     Route::put('/products/{id}', [ProductController::class, 'update'])->name('products.update');
@@ -38,7 +38,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
     Route::post('/inventory/adjustment', [InventoryController::class, 'storeAdjustment'])->name('inventory.adjustment');
 
-    // Modul 1: Purchasing & Faktur Pembelian (Deteksi Selisih Harga >= 40%)
+    // Modul Purchasing & Faktur Pembelian (Deteksi Selisih Harga >= 40%)
     Route::prefix('purchasing')->name('purchasing.')->group(function () {
         Route::get('/', [PurchaseOrderController::class, 'index'])->name('index');
         Route::get('/create', [PurchaseOrderController::class, 'create'])->name('create');
@@ -52,7 +52,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('feature:sales_target_incentive')->get('/incentives', [DashboardController::class, 'index'])->name('incentives.index');
     Route::middleware('feature:standard_reporting')->get('/reports', [DashboardController::class, 'index'])->name('reports.index');
 
-   // Supplier Management
+    // Supplier Management
     Route::get('/suppliers', [SupplierController::class, 'index'])->name('suppliers.index');
     Route::post('/suppliers', [SupplierController::class, 'store'])->name('suppliers.store');
     Route::put('/suppliers/{id}', [SupplierController::class, 'update'])->name('suppliers.update');
@@ -61,7 +61,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/suppliers/products/{id}', [SupplierController::class, 'updateProduct'])->name('suppliers.products.update');
     Route::delete('/suppliers/products/{id}', [SupplierController::class, 'destroyProduct'])->name('suppliers.products.destroy');
 
-    Route::get('/purchasing', [DashboardController::class, 'index'])->name('purchasing.index');
+    // Placeholder Modul yang Belum Dibangun
     Route::get('/sales', [DashboardController::class, 'index'])->name('sales.index');
     Route::get('/notifications', [DashboardController::class, 'index'])->name('notifications.index');
 

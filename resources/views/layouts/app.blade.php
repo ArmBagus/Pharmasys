@@ -273,6 +273,11 @@
             compactSwitch?.addEventListener('change', function() {
                 setCompactMode(this.checked);
             });
+            document.addEventListener('show.bs.modal', function(event) {
+                if (event.target && event.target.parentNode !== document.body) {
+                    document.body.appendChild(event.target);
+                }
+            });
         });
     </script>
 </body>
